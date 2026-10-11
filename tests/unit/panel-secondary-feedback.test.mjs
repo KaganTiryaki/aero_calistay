@@ -22,8 +22,8 @@ test('mail initial load does not announce an empty history',async()=>{
  c.runEffects();await new Promise(setImmediate);assert.ok(c.nodes(c.render(),'div').some(n=>n.props.className==='ops-empty'));
 });
 test('approved mutation network error is caught and pending state resets',async()=>{
- const person={id:'a',first_name:'Test',last_name:'Aday',email:'t@example.com'};
- const c=component('../../components/panel/ApprovedClient.tsx','ApprovedClient',{fetch:async()=>{throw new Error('offline');},moduleStubs:{'./useApproved':{useApproved:()=>({people:[person],error:'',refresh:async()=>{},loading:false,hasLoaded:true})}}});
+ const person={id:'a',first_name:'Test',last_name:'Aday',email:'t@example.com',email_status:{tone:'neutral',label:'Bekliyor',detail:null}};
+ const c=component('../../components/panel/ApprovedClient.tsx','ApprovedClient',{fetch:async()=>{throw new Error('offline');},moduleStubs:{'@/components/motion/MotionProvider':{MotionProvider:({children})=>children},'@/components/ui/Lightbox':{Lightbox:()=>null},'./useApproved':{useApproved:()=>({people:[person],error:'',refresh:async()=>{},loading:false,hasLoaded:true})}}});
  await c.nodes(c.render(),'button').find(n=>n.props.children==='rotate').props.onClick();
  assert.ok(c.nodes(c.render(),'feedback').some(n=>n.props.feedback.kind==='uncertain'));
  assert.ok(c.nodes(c.render(),'button').every(n=>!n.props.disabled));
