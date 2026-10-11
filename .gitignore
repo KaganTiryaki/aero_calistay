@@ -39,3 +39,6 @@ next-env.d.ts
 .claude/
 
 .vercel
+
+# Brud Code workspace history
+.brud/

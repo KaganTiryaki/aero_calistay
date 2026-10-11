@@ -47,10 +47,10 @@ async function imageToJpeg(file: Blob): Promise<Blob> {
 
 /** Keep originals when supported; normalize phone images locally before signed upload. */
 export async function prepareReceipt(file: File, converters: Partial<Converters> = {}): Promise<File> {
-  if (!file.size || file.size > sourceLimit) throw new Error("Dosya çok büyük. Daha küçük bir dosya seçin.");
+  if (!file.size || file.size > sourceLimit) throw new Error("Dosya çok büyük. Daha küçük bir dosya seçiniz.");
   const type = imageType(new Uint8Array(await file.slice(0, 256).arrayBuffer()));
-  if (!type) throw new Error("Geçerli bir dekont belgesi veya görseli seçin.");
-  if (type === "application/pdf" && file.size > uploadLimit) throw new Error("PDF dosyası çok büyük. Daha küçük bir dosya seçin.");
+  if (!type) throw new Error("Geçerli bir dekont belgesi veya görseli seçiniz.");
+  if (type === "application/pdf" && file.size > uploadLimit) throw new Error("PDF dosyası çok büyük. Daha küçük bir dosya seçiniz.");
   if (["application/pdf", "image/png", "image/jpeg"].includes(type) && file.size <= uploadLimit) return new File([file], file.name, { type });
   try {
     let result: Blob = new Blob([file], { type });
@@ -59,5 +59,5 @@ export async function prepareReceipt(file: File, converters: Partial<Converters>
     const bytes = new Uint8Array(await result.slice(0, 8).arrayBuffer());
     if (result.size > uploadLimit || imageType(bytes) !== "image/jpeg") throw new Error("output");
     return new File([result], `${file.name.replace(/\.[^.]+$/, "") || "dekont"}.jpg`, { type: "image/jpeg" });
-  } catch { throw new Error("Görsel açılamadı. Yeniden seçin veya ekran görüntüsünü yükleyin."); }
+  } catch { throw new Error("Görsel açılamadı. Yeniden seçiniz veya ekran görüntüsünü yükleyiniz."); }
 }

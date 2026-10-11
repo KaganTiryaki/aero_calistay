@@ -16,7 +16,7 @@ export async function POST(request: NextRequest) {
     const limited = await reserveAuthAttempt(request,"activation"); if (limited) return limited;
     const server = await createServerSupabase();
     const current = await server.auth.getUser();
-    if (current.data.user) return json({ error: "Bağlantıyı açmadan önce mevcut hesabınızdan çıkış yapın." },409);
+    if (current.data.user) return json({ error: "Bağlantıyı açmadan önce mevcut hesabınızdan çıkış yapınız." },409);
     const verified = await server.auth.verifyOtp({ token_hash: parsed.data.tokenHash, type: parsed.data.type });
     if (verified.error || !verified.data.user?.email_confirmed_at) {
       await recordAuthAttempt(request,"activation",false);

@@ -18,6 +18,6 @@ test('WebP, GIF, BMP and AVIF phone images are normalized rather than uploaded w
 test('large phone screenshots are compressed, while oversized PDFs and disguised files fail before upload',async()=>{
  const p=await prepareReceipt(new File([png,new Uint8Array(6*1024*1024)],'large.png'),{imageToJpeg:async()=>jpeg()});assert.equal(p.type,'image/jpeg');assert.ok(p.size<5242880);
  await assert.rejects(prepareReceipt(new File(['%PDF-',new Uint8Array(5242880)],'large.pdf')),/büyük/);
- await assert.rejects(prepareReceipt(new File(['<svg onload="evil()">'],'fake.png',{type:'image/png'})),/seçin/);
+ await assert.rejects(prepareReceipt(new File(['<svg onload="evil()">'],'fake.png',{type:'image/png'})),/seçiniz/);
  await assert.rejects(prepareReceipt(new File([ftyp('heic')],'broken.heic'),{heicToJpeg:async()=>{throw Error('decode failed');}}),/açılamadı/);
 });

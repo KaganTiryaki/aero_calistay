@@ -20,17 +20,17 @@ export function participantFailure(error: unknown) {
   const message = error && typeof error === "object" && "message" in error ? String(error.message) : "";
   if(message.includes("FEATURE_DISABLED"))return json({error:"Katılımcı işlemleri henüz açılmadı."},503);
   const known: Record<string, string> = {
-    FORBIDDEN: "Bu işlem için erişiminiz yok. Hesabınıza yeniden giriş yapın.",
-    NOT_REVIEWABLE: "Dekont henüz incelemeye hazır değil.", STALE_PAYMENT: "Dekont değişti. Listeyi yenileyin.",
+    FORBIDDEN: "Bu işlem için erişiminiz yok. Hesabınıza yeniden giriş yapınız.",
+    NOT_REVIEWABLE: "Dekont henüz incelemeye hazır değil.", STALE_PAYMENT: "Dekont değişti. Listeyi yenileyiniz.",
     APPLICATION_INACTIVE: "Başvuru bu işlem için uygun durumda değil.", PAYMENT_PENDING: "Dekontunuz zaten inceleniyor.",
     INVALID_PAYMENT: "Banka referansı, tutar ve işlem tarihi zorunludur.", INSUFFICIENT: "Gelen tutar beklenen ödemeden az.",
-    PAYMENT_NOT_CONFIGURED: "Ödeme ve katılımcı bağlantısı ayarlarını tamamlayın.", PAYMENT_EXPIRED: "Ödeme süresi doldu. Organizasyonla iletişime geçin.",
-    INVALID_FILE: "Geçerli bir PDF, JPEG veya PNG yükleyin; en fazla 5 MiB.", UPLOAD_MISSING: "Dosya yüklemesi tamamlanmadı. Yeniden yükleyin.",
-    REQUEST_CONFLICT: "Bu işlem daha önce farklı bilgilerle kaydedildi. Listeyi yenileyin.",
-    STALE_APPLICATION: "Başvuru değişti. Listeyi yenileyin.", INVALID_REASON: "Bir düzeltme gerekçesi yazın.",
+    PAYMENT_NOT_CONFIGURED: "Ödeme ve katılımcı bağlantısı ayarlarını tamamlayınız.", PAYMENT_EXPIRED: "Ödeme süresi doldu. Organizasyonla iletişime geçiniz.",
+    INVALID_FILE: "En fazla 5 MiB boyutunda geçerli bir PDF, JPEG veya PNG yükleyiniz.", UPLOAD_MISSING: "Dosya yüklemesi tamamlanmadı. Yeniden yükleyiniz.",
+    REQUEST_CONFLICT: "Bu işlem daha önce farklı bilgilerle kaydedildi. Listeyi yenileyiniz.",
+    STALE_APPLICATION: "Başvuru değişti. Listeyi yenileyiniz.", INVALID_REASON: "Bir düzeltme gerekçesi yazınız.",
   };
   const code = Object.keys(known).find((key) => message.includes(key));
   if (code) return json({ error: known[code] }, code === "FORBIDDEN" ? 403 : 409);
-  if (error && typeof error === "object" && "code" in error && error.code === "23505") return json({ error: "Bu banka işlemi zaten kullanılmış veya kayıt değişmiş. Listeyi yenileyin." }, 409);
-  return json({ error: "İşlem tamamlanamadı. Bağlantıyı kontrol edip tekrar deneyin." }, 500);
+  if (error && typeof error === "object" && "code" in error && error.code === "23505") return json({ error: "Bu banka işlemi zaten kullanılmış veya kayıt değişmiş. Listeyi yenileyiniz." }, 409);
+  return json({ error: "İşlem tamamlanamadı. Bağlantınızı kontrol ediniz ve tekrar deneyiniz." }, 500);
 }

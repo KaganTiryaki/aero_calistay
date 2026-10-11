@@ -23,7 +23,7 @@ export async function reserveAuthAttempt(request: NextRequest, purpose: "login" 
   const { data, error } = await createAdminSupabase().rpc("check_participant_auth_attempt", { p_ip_hash: identityHash(`attempt:${trustedIp(request)}`), p_purpose: purpose });
   if (error || !data?.[0]) throw new Error("AUTH_LIMIT_UNAVAILABLE");
   if (data[0].allowed === true) return null;
-  const response = json({ error: "Çok fazla başarısız deneme. Lütfen bekleyin." }, 429);
+  const response = json({ error: "Çok fazla başarısız deneme. Lütfen bekleyiniz." }, 429);
   response.headers.set("Retry-After", String(Math.max(1, data[0].wait_seconds))); return response;
 }
 export async function recordAuthAttempt(request: NextRequest, purpose: "login" | "activation", success: boolean) {

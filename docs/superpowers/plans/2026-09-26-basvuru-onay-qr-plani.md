@@ -1,8 +1,8 @@
 # AERO başvuru, onay e-postası ve QR giriş sistemi — Supabase + Brevo planı
 
-**Tarih:** 26 Eylül 2026
-**Seçilen e-posta servisi:** Kullanıcının kararıyla Brevo Free.
-**Durum:** Yerel uygulama kodu hazır; canlı servis kurulumu ve saha doğrulaması bekliyor.
+**Tarih:** 26 Eylül 2026  
+**Seçilen e-posta servisi:** Kullanıcının kararıyla Brevo Free.  
+**Durum:** Araştırmaya dayalı plan. Uygulama yapılmadı.  
 **Amaç:** Yöneticinin ad, soyad ve e-posta ile kaydettiği başvuruları komite bazında toplu onaylaması; e-posta gönderiminden sonra kişilerin onaylılar listesine geçmesi, benzersiz QR kodlarının yaka kartına basılması ve görevlilerin `/tara` üzerinden giriş kaydetmesi.
 
 **Mimari:** Mevcut Next.js sitesine yönetim ve tarama ekranları eklenir. Supabase veritabanı, personel oturumu ve kalıcı gönderim kuyruğunu tutar; Brevo Transactional Email API kabul e-postalarını gönderir. Supabase zamanlayıcısı kuyruğu işleyen küçük bir Edge Function çağırır; yönetim panelinin açık kalması gerekmez. Brevo webhook'ları ve periyodik olay sorgulaması gönderim sonucunu doğrular; onay ve QR birlikte tamamlanır.

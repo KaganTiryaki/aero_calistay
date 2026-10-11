@@ -57,7 +57,7 @@ test('staff default invite session is consumed only on explicit submit and then 
 test('recovery request exposes an unavailable service instead of claiming a sent email', async () => {
   const c=component(auth,'ParticipantAuthClient',{fetch:async()=>response({error:'Hizmet kullanılamıyor'},503)});
   c.nodes(c.render(),'input').find(x=>x.props.type==='email').props.onChange({target:{value:'p@example.com'}});
-  await c.nodes(c.render(),'button').find(x=>x.props.children==='Şifremi unuttum').props.onClick();
+  await c.nodes(c.render(),'button').find(x=>x.props.children==='Şifrenizi sıfırlayınız').props.onClick();
   assert.ok(c.nodes(c.render(),'p').some(x=>x.props.children==='Hizmet kullanılamıyor'));
 });
 
@@ -82,7 +82,7 @@ test('a rejected uploaded file can be explicitly replaced instead of trapping th
  c.render();c.effects[0]();await new Promise(setImmediate);
  c.nodes(c.render(),'input').find(x=>x.props.type==='file').props.onChange({target:{files:[{type:'image/png',size:100}]}});await c.submit();
  assert.equal(c.nodes(c.render(),'input').find(x=>x.props.type==='file').props.disabled,true);
- await c.nodes(c.render(),'button').find(x=>x.props.children==='Başka dosya seç').props.onClick();
+ await c.nodes(c.render(),'button').find(x=>x.props.children==='Başka dosya seçiniz').props.onClick();
  assert.equal(c.nodes(c.render(),'input').find(x=>x.props.type==='file').props.disabled,false);
 });
 test('administrator can create a pending test application without sending email',async()=>{
@@ -96,7 +96,7 @@ test('administrator can create a pending test application without sending email'
 
 test('participant load failure is recoverable rather than an endless loading screen',async()=>{
  const c=component('../../components/participant/ParticipantClient.tsx','ParticipantClient',{fetch:async()=>response({},503)});c.render();c.runEffects();await new Promise(setImmediate);
- assert.ok(!c.nodes(c.render(),'p').some(n=>n.props.children==='loading'));assert.ok(c.nodes(c.render(),'button').some(n=>n.props.children==='Tekrar dene'));
+ assert.ok(!c.nodes(c.render(),'p').some(n=>n.props.children==='loading'));assert.ok(c.nodes(c.render(),'button').some(n=>n.props.children==='Tekrar deneyiniz'));
 });
 test('participant logout failure does not redirect',async()=>{
  const c=component('../../components/participant/ParticipantClient.tsx','ParticipantClient',{fetch:async()=>response({},503),client:{auth:{signOut:async()=>({error:new Error('Çıkış başarısız')})}}});
@@ -115,6 +115,6 @@ test('activation resume network failure is presented separately from invalid lin
 test('missing recovery email is always an error even after a successful link request',async()=>{
  const c=component(auth,'ParticipantAuthClient',{fetch:async()=>response({ok:true})});
  const email=()=>c.nodes(c.render(),'input').find(n=>n.props.type==='email');email().props.onChange({target:{value:'t@example.com'}});
- await c.nodes(c.render(),'button').find(n=>n.props.children==='Şifremi unuttum').props.onClick();email().props.onChange({target:{value:''}});
- await c.nodes(c.render(),'button').find(n=>n.props.children==='Şifremi unuttum').props.onClick();assert.equal(c.nodes(c.render(),'p').find(n=>n.props.children==='email').props.role,'alert');
+ await c.nodes(c.render(),'button').find(n=>n.props.children==='Şifrenizi sıfırlayınız').props.onClick();email().props.onChange({target:{value:''}});
+ await c.nodes(c.render(),'button').find(n=>n.props.children==='Şifrenizi sıfırlayınız').props.onClick();assert.equal(c.nodes(c.render(),'p').find(n=>n.props.children==='emailRequired').props.role,'alert');
 });

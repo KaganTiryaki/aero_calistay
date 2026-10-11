@@ -46,7 +46,7 @@ export function ParticipantAuthClient({ mode = "login" }: { mode?: "login" | "ac
         let staffSession=staffSessionType;
         if(mode === "staff-activate" && (staffSession || url.searchParams.has("code") || (hash.has("access_token") && hash.has("refresh_token")))){
           if(!staffSession){
-            const current=await client.auth.getUser();if(current.data.user)throw new Error("Bağlantıyı açmadan önce mevcut hesabınızdan çıkış yapın.");
+            const current=await client.auth.getUser();if(current.data.user)throw new Error("Bağlantıyı açmadan önce mevcut hesabınızdan çıkış yapınız.");
             const result=url.searchParams.has("code") ? await client.auth.exchangeCodeForSession(url.searchParams.get("code")!) : await client.auth.setSession({access_token:hash.get("access_token")!,refresh_token:hash.get("refresh_token")!});
             if(result.error)throw new Error(copy.invalidLink);
             const linkType=hash.get("type") ?? "magiclink";
@@ -94,7 +94,7 @@ export function ParticipantAuthClient({ mode = "login" }: { mode?: "login" | "ac
     setBusy(false);
   }
   async function requestLink(purpose: "activate" | "recovery" = "recovery") {
-    if (!email.trim()) { setMessageKind("error");setMessage(copy.email); return; }
+    if (!email.trim()) { setMessageKind("error");setMessage(copy.emailRequired); return; }
     setBusy(true);setMessage("");setMessageKind("error");
     try {
       if (mode === "staff") {
@@ -113,17 +113,17 @@ export function ParticipantAuthClient({ mode = "login" }: { mode?: "login" | "ac
   return <main className="ops-login"><section className="ops-card"><h1>{mode === "activate" ? copy.activateTitle : mode === "staff" || mode === "staff-activate" ? copy.staffTitle : copy.loginTitle}</h1>
     {mode === "activate" && (requiresNewPassword||activationCheck==="ready") && <p>{requiresNewPassword ? copy.activationPasswordHelp : copy.activateHelp}</p>}
     {(mode==="activate"||mode==="staff-activate")&&activationCheck==="checking"&&<p role="status">Bağlantı kontrol ediliyor…</p>}
-    {(mode==="activate"||mode==="staff-activate")&&activationCheck==="invalid"&&<p role="alert" className="ops-error">Geçerli bir aktivasyon bağlantısı gerekli. E-postanızdaki bağlantıyı açın veya giriş ekranından yeni davet bağlantısı isteyin.</p>}
-    {(mode==="activate"||mode==="staff-activate")&&activationCheck==="error"&&<p role="alert" className="ops-error">Oturum kontrol edilemedi. Bağlantınızı kontrol edip sayfayı yenileyin.</p>}
+    {(mode==="activate"||mode==="staff-activate")&&activationCheck==="invalid"&&<p role="alert" className="ops-error">Geçerli bir aktivasyon bağlantısı gereklidir. E-postanızdaki bağlantıyı açınız veya giriş ekranından yeni davet bağlantısı isteyiniz.</p>}
+    {(mode==="activate"||mode==="staff-activate")&&activationCheck==="error"&&<p role="alert" className="ops-error">Oturum kontrol edilemedi. Bağlantınızı kontrol ediniz ve sayfayı yenileyiniz.</p>}
     <form className="ops-form" onSubmit={login}>
       {mode !== "activate" && mode !== "staff-activate" && <label>{copy.email}<input type="email" required autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} /></label>}
-      {((mode === "activate" || mode === "staff-activate") ? requiresNewPassword : true) && <label>{mode === "activate" || mode === "staff-activate" ? copy.newPassword : copy.password}<span className="ops-password-row"><input aria-label={mode === "activate" || mode === "staff-activate" ? copy.newPassword : copy.password} type={showPassword?"text":"password"} required minLength={mode === "activate" || mode === "staff-activate" ? 6 : 1} maxLength={256} autoComplete={mode === "activate" || mode === "staff-activate" ? "new-password" : "current-password"} value={password} onChange={(event) => setPassword(event.target.value)} /><button type="button" aria-pressed={showPassword} onClick={()=>setShowPassword(!showPassword)}>{showPassword?"Gizle":"Göster"}</button></span></label>}
+      {((mode === "activate" || mode === "staff-activate") ? requiresNewPassword : true) && <label>{mode === "activate" || mode === "staff-activate" ? copy.newPassword : copy.password}<span className="ops-password-row"><input aria-label={mode === "activate" || mode === "staff-activate" ? copy.newPassword : copy.password} type={showPassword?"text":"password"} required minLength={mode === "activate" || mode === "staff-activate" ? 6 : 1} maxLength={256} autoComplete={mode === "activate" || mode === "staff-activate" ? "new-password" : "current-password"} value={password} onChange={(event) => setPassword(event.target.value)} /><button type="button" aria-pressed={showPassword} onClick={()=>setShowPassword(!showPassword)}>{showPassword?"Gizleyiniz":"Gösteriniz"}</button></span></label>}
       {(mode==="login"||mode==="staff"||activationCheck==="ready"||requiresNewPassword)&&<button disabled={busy || sessionConflict} className="ops-button--primary">{busy ? copy.busy : mode === "activate" || mode === "staff-activate" ? requiresNewPassword ? copy.saveActivationPassword : copy.activate : copy.login}</button>}
       {sessionConflict && <button type="button" disabled={busy} onClick={logoutForActivation}>{copy.logoutForActivation}</button>}
-      {(mode === "login" || mode === "staff") && <div className="ops-auth-links"><button type="button" disabled={busy} onClick={() => requestLink("recovery")}>Şifremi unuttum</button><p>Yukarıdaki e-posta adresi için yeni giriş bağlantısı isteyin.</p></div>}
-      {mode === "login" && <div className="ops-auth-links"><button type="button" disabled={busy} onClick={() => requestLink("activate")}>Yeni davet bağlantısı iste</button><p>Davet bağlantınız yoksa veya süresi dolduysa kullanın.</p></div>}
+      {(mode === "login" || mode === "staff") && <div className="ops-auth-links"><button type="button" disabled={busy} onClick={() => requestLink("recovery")}>Şifrenizi sıfırlayınız</button><p>Yukarıdaki e-posta adresi için yeni giriş bağlantısı isteyiniz.</p></div>}
+      {mode === "login" && <div className="ops-auth-links"><button type="button" disabled={busy} onClick={() => requestLink("activate")}>Yeni davet bağlantısı isteyiniz</button><p>Davet bağlantınız yoksa veya süresi dolduysa bu seçeneği kullanınız.</p></div>}
     </form>{message && <p role={messageKind==="error"?"alert":"status"} className={messageKind==="error"?"ops-error":"ops-success"}>{message}</p>}
     {(mode === "activate"||mode==="staff-activate") && <Link href={mode==="activate"?"/katilimci/giris":"/personel/giris"}>{copy.login}</Link>}
-    <p><Link href="/">Ana sayfaya dön</Link></p>
+    <p><Link href="/">Ana sayfaya dönünüz</Link></p>
   </section></main>;
 }
