@@ -1,5 +1,20 @@
 @import "tailwindcss";
 
+.cookie-settings{position:fixed;left:16px;bottom:16px;z-index:301;min-height:40px;border:1px solid #2b5458;border-radius:999px;padding:9px 15px;background:#0b1b22;color:#bbd5d4;font:12px var(--font-hanken),sans-serif;cursor:pointer}
+.cookie-banner{position:fixed;left:24px;right:24px;bottom:72px;z-index:302;display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:32px;max-width:1000px;max-height:calc(100dvh - 104px);overflow-y:auto;margin:0 auto;padding:28px;border:1px solid #2b6464;border-radius:20px;background:#09181df8;color:#e7f3f2;box-shadow:0 16px 64px #020a0dc9;font-family:var(--font-hanken),sans-serif}
+.cookie-banner h2{margin:5px 0 12px;font-family:var(--font-fraunces),serif;font-size:26px;line-height:1.25}
+.cookie-banner p{font-size:14px;line-height:1.7;color:#bbd5d4;margin:8px 0}
+.cookie-banner .cookie-kicker{font:10px var(--font-plex-mono),monospace;text-transform:uppercase;letter-spacing:.18em;color:#64dbd0}
+.cookie-banner .cookie-detail{font-size:12px;color:#a8c1c1}
+.cookie-banner a{display:inline-block;font-size:13px;color:#71e5d8;text-decoration:underline;text-underline-offset:3px}
+.cookie-actions{display:flex;flex-direction:column;justify-content:center;gap:10px}
+.cookie-actions button{min-height:46px;padding:12px 18px;border:1px solid #65d8cb;border-radius:10px;background:#133a38;color:#dcf9f4;font:600 14px var(--font-hanken),sans-serif;cursor:pointer}
+.cookie-actions button:hover{background:#1c504b}
+.cookie-actions button:disabled{opacity:.6;cursor:wait}
+.cookie-settings:focus-visible,.cookie-banner :is(a,button):focus-visible{outline:2px solid #71e5d8;outline-offset:4px}
+.cookie-banner .cookie-error{color:#ffc8bd}
+@media(max-width:640px){.cookie-banner{left:12px;right:12px;bottom:68px;padding:20px;grid-template-columns:minmax(0,1fr);gap:14px;border-radius:16px}.cookie-banner h2{font-size:23px}.cookie-actions{display:grid;grid-template-columns:1fr 1fr}.cookie-actions button{padding:10px 8px}.cookie-settings{left:12px;bottom:12px}}
+
 @theme {
   /* surfaces — layered near-blacks (graded darkness, never flat) */
   --color-void: #05090c;

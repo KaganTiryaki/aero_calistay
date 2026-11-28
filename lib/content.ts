@@ -318,7 +318,110 @@ export const contact = {
     { role: "Genel Koordinatör", name: "Asya Yeşil", email: "asya.yesil10@gmail.com" },
     { role: "Genel Koordinatör", name: "Öykü Ceren Güler", email: "oykucerenguler@gmail.com" },
   ],
-  kvkk: "Başvuru formu üzerinden paylaştığın bilgiler yalnızca ekip alım sürecinde kullanılır.",
+  kvkk: "Başvuru ve katılımcı işlemlerinde kullanılan veriler hakkında bilgi alabilirsin.",
+} as const;
+
+export const analytics = {
+  consent: {
+    eyebrow: "Tercih senin", title: "Sitemizi birlikte iyileştirelim",
+    description: "İzin verirsen ana sayfa ziyaretlerini, başvuru bağlantısına tıklamaları, görüntülenen bölümleri ve mobil/masaüstü dağılımını ölçeriz. Adını, iletişim bilgilerini veya form içeriklerini analize eklemeyiz. Reddetsen de siteyi kullanabilirsin.",
+    necessary: "Oturum ve güvenlik için gerekli çerezler çalışmaya devam eder. Tercihini 180 gün hatırlarız; dilediğin zaman değiştirebilirsin.",
+    accept: "Analizi kabul et", reject: "Reddet", settings: "Çerez tercihleri", details: "Çerezler ve ölçüm hakkında", close: "Kapat",
+    accepted: "Mevcut tercih: analiz açık.", denied: "Mevcut tercih: analiz kapalı.", saving: "Kaydediliyor…",
+    loadError: "Tercihin okunamadı. Analiz kapalı; aşağıdan yeniden seçim yapabilirsin.",
+    saveError: "Tercihin kaydedilemedi. Reddettiysen bu sayfada analiz durduruldu; tercihini kalıcı kaydetmek için tekrar dene.",
+  },
+  report: {
+    title: "Site analizi", description: "Ana sayfanın son 24 saati · yalnızca analizi kabul eden ziyaretler",
+    toolDescription: "Ziyaretleri, başvuru tıklamalarını, bölüm görüntülemelerini ve cihaz dağılımını inceleyin.",
+    visits: "Sayfa açılışları", clicks: "Başvuruya tıklanan ziyaretler", sections: "Görüntülenen bölümler", devices: "Mobil / masaüstü",
+    mobile: "Mobil", desktop: "Masaüstü", section: "Bölüm", viewed: "Görüntülenme", ratio: "Ziyaretlere oranı",
+    visitHelp: "Her ana sayfa açılışı bir ziyarettir; tekil kişi sayısı değildir.",
+    clickHelp: "Aynı açılıştaki tekrar tıklamalar bir kez sayılır. Başvurunun tamamlandığını göstermez.",
+    sectionHelp: "Bölüm, ekranın orta alanında en az 1 saniye göründüğünde o ziyaret için bir kez sayılır.",
+    deviceHelp: "İlk ölçümde ekran genişliği 768 pikselden küçükse mobil sayılır. Cihaz parmak izi oluşturulmaz.",
+    scopeHelp: "Kabul etmeyen ziyaretçiler ölçülmez. Katılımcı, ödeme, personel ve yönetim ekranları analize dâhil değildir. Çerez tercihlerini reddetmek site erişimini engellemez.",
+    loading: "Ölçümler yükleniyor…", refresh: "Yenile", unavailable: "Analiz verileri alınamadı. Veritabanı kurulumu ve bağlantısını kontrol edip yeniden deneyin.",
+    forbidden: "Bu rapor için yönetici girişi gerekiyor.", empty: "Son 24 saatte kaydedilmiş, izinli ana sayfa ziyareti yok.", updated: "Son güncelleme",
+    sectionLabels: { anasayfa: "Ana sayfa", vizyon: "Vizyon ve misyon", ekipler: "Ekiplerimiz", ekibimiz: "Ekibimiz", surec: "Başvuru süreci", sss: "Sık sorulan sorular", iletisim: "İletişim", "aero-frc": "AERO hakkında" },
+  },
+} as const;
+
+export const legal = {
+  eyebrow: "Kişisel veriler",
+  backLabel: "Ana sayfaya dön",
+  contentsLabel: "Bu sayfada",
+  dateLabel: "Taslak tarihi: 28 Kasım 2026",
+  draftTitle: "Taslak — henüz tamamlanmadı",
+  draftNotice: "Bu bilgilendirme henüz nihai değildir. Zorunlu veri sorumlusu kimliği ve yurt dışı aktarımına ilişkin bilgiler tamamlanmadan eksiksiz bir KVKK aydınlatması olarak kullanılamaz.",
+  kvkk: {
+    title: "KVKK aydınlatma metni",
+    description: "AERO başvuru ve katılımcı işlemlerinde kişisel verilerin kullanımına ilişkin taslak bilgilendirme.",
+    intro: "Bu metin, AERO Sirkülasyon Çalıştayı başvuruları ile katılımcı hesabı, ödeme kontrolü, etkinliğe giriş ve yemek geçişi süreçlerindeki kişisel veri kullanımını açıklamak üzere hazırlanmıştır. Aydınlatma, açık rıza talebi değildir.",
+    sections: [
+      { id: "veriler", title: "01 / Hangi veriler işleniyor?", paragraphs: [
+        "Başvuru formunda paylaştığınız ad, soyad, e-posta adresi ve telefon numarası gibi kimlik ve iletişim bilgileri ile başvuru değerlendirmesi için verdiğiniz yanıtlar işlenir. Başvuru sürecinde başvuru durumu ve komite bilgisi; katılımcı hesabında kullanıcı kimliği, kimlik doğrulama ve oturum bilgileri kullanılır. Yalnızca başvuru ve katılım süreçleri için gerekli bilgileri paylaşınız.",
+        "Ödeme kontrolünde yüklediğiniz dekont ve dekont üzerindeki ödeyen kişi, banka/hesap, işlem tarihi, tutar ve referans bilgileri ile ödeme inceleme sonucu işlenebilir. Etkinlik ve yemek geçişlerinde katılımcı kodu/QR kodu, geçiş zamanı ve ilgili oturum bilgisi kullanılır.",
+        "Hizmet güvenliği için IP bilgileri veya bunlardan üretilen güvenlik özetleri, cihaz/tarayıcı bilgileri ve giriş denemesi kayıtları işlenir. Yetkili personelin yönetim panelindeki işlemleri ayrıca işlem zamanı, oturum ve işlem sonucu ile kayıt altına alınır.",
+        "Yalnızca analizi kabul ederseniz ana sayfa açılışı, başvuru bağlantısına tıklama, görüntülenen bölüm ve mobil/masaüstü kategorisi ölçülür. Her sayfa açılışı için yalnızca o açılışta kullanılan rastgele bir ölçüm kodu üretilir. Analitik kayıtlara ad, e-posta, telefon, hesap kimliği, IP adresi, form içeriği veya dekont eklenmez; bu kayıtlar katılımcı hesabınızla eşleştirilmez.",
+      ] },
+      { id: "amaclar", title: "02 / Veriler hangi amaçlarla kullanılıyor?", paragraphs: [
+        "Başvuruları değerlendirmek ve sonuçlarını bildirmek, komite yerleştirmesini yürütmek, katılımcı hesabına güvenli erişim sağlamak, davet ve hesap kurtarma e-postalarını göndermek için kullanılır.",
+        "Dekontlar ödeme kontrolü ve kesin katılım işlemleri için; QR ve geçiş kayıtları etkinliğe girişin ve yemek hakkı kullanımının yönetimi için kullanılır. Teknik kayıtlar yetkisiz erişimi, kötüye kullanımı ve tekrarlanan işlemleri önlemek; yetkili işlemlerini incelemek ve ilgili kişi taleplerini ele almak için kullanılır.",
+        "Bu taslak reklam/pazarlama, sağlık veya alerji bilgisi toplama ya da fotoğraf/video yayımlama için bir izin içermez. Böyle bir faaliyet başlatılırsa faaliyete özgü bilgilendirme ve gerekli hukuki şartlar ayrıca sağlanmalıdır.",
+      ] },
+      { id: "toplama-hukuki-sebep", title: "03 / Toplama yöntemi ve hukuki sebepler", paragraphs: [
+        "Veriler başvuru formu, organizasyonun başvuruları yönetim sistemine aktarması, katılımcı hesabı, e-posta iletişimi, dekont yükleme ekranı, QR okutma işlemleri ve hizmetin oluşturduğu teknik kayıtlar aracılığıyla elektronik ortamda elde edilir.",
+        "Hukuki sebep eşleştirmesi taslağı: katılım ilişkisinin kurulması ve yürütülmesiyle doğrudan ilgili, gerekli başvuru, hesap ve ödeme işlemleri için KVKK m.5/2(c); temel hak ve özgürlüklerinize zarar vermemek kaydıyla gerekli güvenlik ve kötüye kullanım önleme kayıtları için m.5/2(f); bir hakkın tesisi, kullanılması veya korunması için gerekli talep/uyuşmazlık işlemleri için m.5/2(e). Bu şartların somut organizasyon bakımından gerçekten oluştuğu yayından önce doğrulanmalıdır.",
+        "Açık rızaya dayanılması gereken ayrı bir faaliyet olursa rıza belirli bir amaç için, bilgilendirmeden ayrı ve özgür iradeyle alınır. Bu sayfayı okumak, siteyi kullanmak veya başvuru yapmak kendiliğinden açık rıza vermek anlamına gelmez.",
+        "İsteğe bağlı ana sayfa analizi KVKK m.5/1 kapsamında açık rızanıza dayanır. Çerez tercihleri alanından analizi kabul edebilir, reddedebilir veya tercihinizi değiştirebilirsiniz. Reddetmek başvuru ve site erişimini etkilemez. Geri alma sonraki ölçümleri durdurur; geri alma öncesinde rızaya dayanarak yapılan işlemenin hukuka uygunluğunu geriye dönük olarak etkilemez.",
+      ] },
+      { id: "erisim-aktarim", title: "04 / Erişim ve hizmet sağlayıcılar", paragraphs: [
+        "Görevi gereği yetkilendirilmiş organizasyon ekibi başvuru ve katılım işlemlerine; ödeme incelemesiyle görevli kişiler dekontlara; giriş/yemek kontrolüyle görevli kişiler ilgili geçiş bilgilerine erişebilir. Erişim, ilgili görevin gerektirdiği kapsamla sınırlı tutulmalıdır.",
+        "Başvuru ve katılımcı verileriniz sponsorlarla paylaşılmaz; organizasyon dışındaki kişi veya kuruluşlara kendi amaçları için kullanmaları amacıyla verilmez. Hizmetin sunulması için kullanılan teknik sağlayıcılarla sınırlı veri işleme ve aktarım süreçleri aşağıda ayrıca açıklanır.",
+        "Mevcut uygulama veritabanı, hesap ve dosya saklama için Supabase; e-posta gönderimi için Brevo kullanır. Başvuru formu Google Forms bağlantısıyla açılır. Bu teknik hizmetlerin sunulması için gerekli veriler ilgili hizmet sağlayıcılar tarafından işlenir. Hosting sağlayıcısı, bu hizmetlerin kullandığı alt hizmetler, veri konumları ve aktarım şartları yayından önce teyit edilmelidir.",
+        "Bu hizmetlerin veriyi yurt dışında işlemesi veya yurt dışından erişime açması hâlinde KVKK m.9 kapsamında geçerli aktarım şartları ayrıca sağlanmalıdır. Bu taslak bir aktarım izni veya aktarım güvencesinin kurulduğuna ilişkin beyan değildir; yalnızca metinde hizmet adının yazılması aktarımı hukuka uygun hâle getirmez.",
+      ] },
+      { id: "saklama", title: "05 / Saklama ve silme", paragraphs: [
+        "Organizasyonun başvuru, dekont ve katılım kayıtları için belirlediği hedef süre, etkinliğin sona ermesinden itibaren 1 gündür. Bu sürenin sonunda saklama sebebi kalmayan kayıtların silinmesi veya anonimleştirilmesi planlanır. Etkinliğin kesin bitiş zamanı ile silme işleminin sorumlusu ve yöntemi yayından önce belirlenmelidir.",
+        "Silme kapsamına form yanıtları, bağlı tablolar, yönetim sistemindeki kayıtlar, katılımcı hesapları, yüklenen dekontlar, e-posta hizmetindeki içerikler ve dışa aktarılan kopyalar da dâhil edilmelidir. Hizmet sağlayıcıların yedek ve teknik kayıt süreleri ayrıca doğrulanmalıdır; bunların da 1 günde silindiği bu taslakta taahhüt edilmez.",
+        "Saklamayı gerektiren somut bir kanuni yükümlülük veya uyuşmazlık bulunursa yalnızca gerekli kayıtlar, ilgili hukuki sebep ve süreyle sınırlı tutulmalıdır. Güvenlik çerezlerinin teknik ömürleri çerez bilgilendirmesinde ayrıca açıklanır.",
+        "İsteğe bağlı analitik olaylar 24 saatlik raporlama penceresi için tutulur. Eski kayıtlar yeni kayıt alımında ve kurulu periyodik temizlik çalıştığında kaldırılır. Beş dakikalık temizlik takvimiyle fiziksel silme 24 saatin ardından en çok yaklaşık 5 dakika içinde gerçekleşir. Analitik için mevcut Supabase altyapısı kullanılır; ayrıca bir reklam veya analiz sağlayıcısına gönderim yapılmaz.",
+      ] },
+      { id: "haklar", title: "06 / Haklarınız ve başvuru", paragraphs: [
+        "KVKK m.11 kapsamında verilerinizin işlenip işlenmediğini öğrenme; işlenmişse bilgi isteme; işleme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme; yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme; eksik veya yanlış verilerin düzeltilmesini isteme haklarınız vardır.",
+        "Kanundaki şartlar çerçevesinde silme veya yok etme isteme; düzeltme, silme veya yok etmenin verilerin aktarıldığı üçüncü kişilere bildirilmesini isteme; münhasıran otomatik sistemlerle yapılan analiz sonucunda aleyhinize bir sonuca itiraz etme ve kanuna aykırı işleme nedeniyle zarara uğrarsanız giderilmesini talep etme haklarınız da bulunur.",
+        "KVKK talepleri için iletişim adresi: aerosirkulasyoncalistayi@gmail.com. Başvuruda kimliğinizin doğrulanmasını sağlayacak bilgiler ile talebinizi belirtiniz; gereksiz kimlik belgesi veya banka bilgisi göndermeyiniz. Kanun ve ilgili tebliğdeki başvuru usullerine uygun talepler en kısa sürede ve en geç 30 gün içinde sonuçlandırılır. Resmî başvuru kanallarının tamamı veri sorumlusu bilgileriyle birlikte kesinleştirilmelidir.",
+      ] },
+    ],
+  },
+  cookies: {
+    title: "Çerez bilgilendirmesi",
+    description: "AERO sitesindeki oturum, hesap güvenliği ve tarayıcı depolaması hakkında taslak bilgilendirme.",
+    intro: "Çerezler tarayıcınızda saklanan küçük kayıtlardır. Bu metin, mevcut uygulamanın oturum ve güvenlik için kullandığı çerezleri ve benzer tarayıcı depolamasını açıklar.",
+    sections: [
+      { id: "kullanim", title: "01 / Kullanım amacı", paragraphs: [
+        "Giriş yaptığınızda oturumunuzu sürdürebilmek, hesap aktivasyonunu güvenli biçimde tamamlamak ve yönetim paneline yönelik kötüye kullanımı önlemek için gerekli çerezler kullanılır. Ayrıca yalnızca kabul ederseniz ana sayfa açılışları, başvuru bağlantısı tıklamaları, görüntülenen bölümler ve mobil/masaüstü dağılımı birinci taraf analiz sistemiyle ölçülür. Reklam takibi ve oturum videosu kaydı yapılmaz.",
+        "Kesinlikle gerekli çerezler için uygun hukuki şartlar altında ayrıca açık rıza aranmaz; bu durum bilgilendirme yükümlülüğünü kaldırmaz. Gelecekte açık rıza gerektiren çerezler eklenirse bu çerezler tercih verilmeden çalıştırılmamalı; kabul, ret ve tercihi değiştirme seçenekleri sağlanmalıdır.",
+      ] },
+      { id: "envanter", title: "02 / Mevcut çerezler ve süreleri", paragraphs: [
+        "Supabase oturum çerezleri (sb-…-auth-token ve gerektiğinde numaralı parçaları): katılımcı/personel oturumunu sürdürür. Site alan adında saklanır. Teknik saklama ömrü Supabase istemcisinin ve oturum ayarlarının ürettiği Max-Age/Expires değerlerine bağlıdır; canlı ortam değeri yayından önce doğrulanmalıdır. Tarayıcıda saklama süresi ile sunucudaki oturum geçerlilik süresi aynı şey değildir.",
+        "aero_activation_proof: doğrulanmış aktivasyonun şifre belirleme adımını güvenle tamamlamak için kullanılır. /api/participant/activate yolu ile sınırlıdır; en fazla 10 dakika tutulur ve işlem tamamlandığında temizlenir. HttpOnly ve SameSite=Strict ayarlıdır; üretimde Secure kullanır.",
+        "aero_device_id: ortak yönetici girişinde cihazı ayırt etmek, giriş denemelerini sınırlamak ve güvenlik kaydıyla ilişkilendirmek için kullanılır. Kodda tanımlı teknik ömrü 180 gündür. HttpOnly ve SameSite=Lax ayarlıdır; HTTPS bağlantısında Secure kullanır. Bu süre, başvuru/dekont/katılım kayıtları için planlanan 1 günlük saklama süresinden farklıdır.",
+        "aero_cookie_preferences: analiz için kabul veya ret tercihinizi, bilgilendirme sürümünü ve seçim zamanını hatırlar. Site alan adında 180 gün tutulur; HttpOnly ve SameSite=Lax ayarlıdır, HTTPS bağlantısında Secure kullanır. Tercihinizi hatırlamak için kullanılan bu çerez, reddettiğinizde de saklanır; tek başına ziyaret takibi yapmaz.",
+        "İsteğe bağlı analizde kalıcı ziyaretçi çerezi oluşturulmaz. Her sayfa açılışında yalnızca bellekte rastgele bir kod tutulur; ad, iletişim bilgileri ve hesabınızla eşleştirilmez. Olaylar kendi sitemizin sunucusuna, ardından mevcut Supabase altyapısına kaydedilir. Yalnızca son 24 saat raporlanır; kurulu temizlik takvimi eski olayları en fazla yaklaşık 5 dakika gecikmeyle siler. Bu analiz, KVKK m.5/1 kapsamında açık rızanıza bağlıdır.",
+      ] },
+      { id: "diger-depolama", title: "03 / Diğer tarayıcı depolaması", paragraphs: [
+        "Yönetim ve görevli ekranlarında sessionStorage; başvuru onay seçimlerini, gönderim/ödeme işlemlerinin tekrar güvenliğini ve yarım kalan QR geçiş işlemlerini sekme oturumu boyunca tutmak için kullanılır. Bu kayıtlar çerez değildir; ilgili işlem tamamlandığında veya uygulama temizlediğinde kaldırılır. Sekme oturumu sona erdiğinde normalde temizlenir; tarayıcının oturum geri yükleme davranışı etkili olabilir.",
+        "Sosyal medya bağlantıları ve başvuru formu ayrı hizmetleri açar. Bu hizmetlerdeki çerezler ve veri işleme uygulamaları, ilgili hizmetlerin bilgilendirmelerine tabidir. Bu site metni o hizmetler adına rıza toplamaz.",
+      ] },
+      { id: "yonetim", title: "04 / Çerezleri nasıl yönetebilirsiniz?", paragraphs: [
+        "Sayfanın altındaki Çerez tercihleri düğmesinden analizi kabul edebilir, reddedebilir veya daha önce verdiğiniz izni geri alabilirsiniz. Kabul ve ret eşit şekilde sunulur. İlk seçimden önce ve ret sonrasında analitik olaylar gönderilmez. Rıza geri alındığında yeni ölçümler durdurulur; siteyi kullanmaya devam edebilirsiniz.",
+        "Tarayıcınızın gizlilik ve site verileri ayarlarından çerezleri silebilir veya engelleyebilirsiniz. Zorunlu oturum/güvenlik çerezlerinin engellenmesi giriş, aktivasyon ve yönetim işlemlerinin çalışmasını etkileyebilir. Ortak cihazlarda işiniz bittiğinde hesabınızdan çıkış yapınız.",
+        "Kişisel veri hakları ve iletişim için KVKK aydınlatma metnine başvurabilirsiniz. KVKK iletişim adresi: aerosirkulasyoncalistayi@gmail.com.",
+      ] },
+    ],
+  },
 } as const;
 
 export const footer = {
@@ -326,6 +429,15 @@ export const footer = {
 } as const;
 
 export const operations = {
+  privacy: {
+    notice: "Hesap, iletişim, katılım ve güvenlik verilerinizin kullanımı hakkında bilgi için:",
+    receiptNotice: "Dekontunuz ödeme kontrolü için incelenir. Bu ödemeyle ilgisiz hesap hareketlerini ve gereksiz kişisel bilgileri yüklemeden önce kapatınız. İşlemi doğrulayacak ad, tarih, tutar ve referans bilgilerini görünür bırakınız.",
+    kvkkLabel: "KVKK aydınlatma metni (taslak)",
+    cookiesLabel: "Çerez bilgilendirmesi (taslak)",
+    navLabel: "Kişisel veriler ve çerezler",
+    kvkkHref: "/kvkk",
+    cookiesHref: "/cerez-politikasi",
+  },
   title: "AERO Etkinlik Yönetimi",
   nav: [
     { href: "/panel/basvurular", label: "Başvurular" },

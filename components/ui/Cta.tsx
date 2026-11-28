@@ -41,6 +41,7 @@ export function Cta({
   return (
     <a
       href={href}
+      data-analytics-apply={external ? "true" : undefined}
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
       className={cn(

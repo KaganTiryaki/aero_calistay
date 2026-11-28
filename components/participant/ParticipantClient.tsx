@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { createBrowserSupabase } from "@/lib/supabase/browser";
 import { operations } from "@/lib/content";
 import { prepareReceipt, receiptAccept } from "@/lib/participant/prepare-receipt";
@@ -54,6 +55,7 @@ export function ParticipantClient() {
       {view.application.status === "accepted_pending_payment" && <section className="ops-card"><h2>{copy.payment}</h2>{view.application.payment_amount_minor != null && view.application.payment_currency && <p>{copy.amount}: {new Intl.NumberFormat("tr-TR", { style: "currency", currency: view.application.payment_currency }).format(view.application.payment_amount_minor / 100)}</p>}
         {view.application.payment_iban && <p>{copy.iban}: <code>{view.application.payment_iban}</code></p>}{view.application.payment_reference && <p>{copy.reference}: <code>{view.application.payment_reference}</code></p>}{view.application.payment_deadline && <p>{copy.deadline}: {new Date(view.application.payment_deadline).toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" })}</p>}
         {view.payment?.review_reason && <p>{view.payment.review_reason}</p>}
+        {canUpload && <p className="ops-note">{operations.privacy.receiptNotice}{" "}<Link href={operations.privacy.kvkkHref}>{operations.privacy.kvkkLabel}</Link></p>}
         {canUpload && <form className="ops-form" onSubmit={upload}><label>{copy.receipt}<input key={pendingFinalize?.id ?? "new-receipt"} type="file" accept={receiptAccept} required={!pendingFinalize} disabled={busy || Boolean(pendingFinalize)} onChange={(event) => setFile(event.target.files?.[0] ?? null)} /></label>{pendingFinalize && <><p>Dosyanız yüklendi. İncelemeye göndermek için tekrar deneyiniz.</p><button type="button" disabled={busy} onClick={() => { setPendingFinalize(null);setFile(null);setMessage(""); }}>Başka dosya seçiniz</button></>}<button disabled={busy}>{busy ? copy.busy : pendingFinalize ? "İncelemeye göndermek için tekrar deneyiniz" : copy.upload}</button></form>}
       </section>}
       <section className="ops-card">{view.qrReady ? <><h2>{copy.qr}</h2><Image src="/api/participant/qr" alt={copy.qr} width={320} height={320} unoptimized style={{ maxWidth: "100%", height: "auto" }} /><p><code>{view.manualCode}</code></p><a className="ops-button" href="/api/participant/qr?download=1">{copy.download}</a></> : <p>{copy.qrWaiting}</p>}</section>

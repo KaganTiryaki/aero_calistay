@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { fraunces, hanken, plexMono } from "@/lib/fonts";
 import { site } from "@/lib/content";
+import { CookiePreferences } from "@/components/analytics/CookiePreferences";
 
 const fullTitle = `${site.event} ${site.year} — ${site.school}`;
 
@@ -41,7 +42,7 @@ export default function RootLayout({
       lang="tr"
       className={`${fraunces.variable} ${hanken.variable} ${plexMono.variable}`}
     >
-      <body>{children}</body>
+      <body>{children}<CookiePreferences /></body>
     </html>
   );
 }

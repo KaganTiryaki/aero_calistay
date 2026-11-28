@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import { Instagram, Mail } from "lucide-react";
 import { TikTokIcon } from "@/components/ui/TikTokIcon";
 import { Reveal } from "@/components/motion/Reveal";
@@ -8,7 +9,7 @@ import { SectionAtmosphere } from "@/components/ui/SectionAtmosphere";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Cta } from "@/components/ui/Cta";
 import { MagneticButton } from "@/components/ui/MagneticButton";
-import { contact, site } from "@/lib/content";
+import { contact, operations, site } from "@/lib/content";
 
 function PersonCard({
   role,
@@ -121,6 +122,7 @@ export function Contact() {
                 </MagneticButton>
                 <p className="max-w-md font-mono text-[11px] leading-relaxed tracking-wide text-label">
                   {contact.kvkk}
+                  {" "}<Link href={operations.privacy.kvkkHref} className="text-brand-turq underline underline-offset-4">{operations.privacy.kvkkLabel}</Link>
                 </p>
               </div>
             </div>

@@ -1,8 +1,9 @@
 import { Instagram } from "lucide-react";
+import Link from "next/link";
 import { TikTokIcon } from "@/components/ui/TikTokIcon";
 import { AeroMark } from "@/components/ui/AeroMark";
 import { SectionAtmosphere } from "@/components/ui/SectionAtmosphere";
-import { footer, site } from "@/lib/content";
+import { footer, operations, site } from "@/lib/content";
 
 export function Footer() {
   const [firstWord, ...restWords] = site.event.split(" ");
@@ -60,7 +61,11 @@ export function Footer() {
           </div>
         </div>
 
-        <p className="mt-10 font-mono text-[11px] uppercase tracking-[0.2em] text-label">
+        <nav aria-label={operations.privacy.navLabel} className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted">
+          <Link href={operations.privacy.kvkkHref} className="underline underline-offset-4 hover:text-brand-turq">{operations.privacy.kvkkLabel}</Link>
+          <Link href={operations.privacy.cookiesHref} className="underline underline-offset-4 hover:text-brand-turq">{operations.privacy.cookiesLabel}</Link>
+        </nav>
+        <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.2em] text-label">
           {footer.rights}
         </p>
       </div>
