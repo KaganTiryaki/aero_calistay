@@ -32,7 +32,7 @@ export function AnalyticsReport() {
       <div className="ops-grid"><section className="ops-card"><h2>{copy.visits}</h2><p className="analytics-total">{count(data.views)}</p><p>{copy.visitHelp}</p></section>
         <section className="ops-card"><h2>{copy.clicks}</h2><p className="analytics-total">{count(data.applyClicks)} <small>{ratio(data.applyClicks)}</small></p><p>{copy.clickHelp}</p></section></div>
       {!data.views && <p className="ops-note">{copy.empty}</p>}
-      <section className="ops-card"><h2>{copy.sections}</h2><p>{copy.sectionHelp}</p><div className="ops-table-wrap"><table><thead><tr><th>{copy.section}</th><th>{copy.viewed}</th><th>{copy.ratio}</th></tr></thead>
+      <section className="ops-card"><h2>{copy.sections}</h2><p>{copy.sectionHelp}</p><div className="ops-table-wrap"><table className="ops-table"><thead><tr><th>{copy.section}</th><th>{copy.viewed}</th><th>{copy.ratio}</th></tr></thead>
         <tbody>{sectionIds.map(id => <tr key={id}><td>{copy.sectionLabels[id]}</td><td>{count(data.sections[id] ?? 0)}</td><td>{ratio(data.sections[id] ?? 0)}</td></tr>)}</tbody></table></div></section>
       <section className="ops-card"><h2>{copy.devices}</h2><div className="ops-grid"><div><strong>{copy.mobile}</strong><p className="analytics-total">{count(data.mobile)} <small>{ratio(data.mobile)}</small></p></div><div><strong>{copy.desktop}</strong><p className="analytics-total">{count(data.desktop)} <small>{ratio(data.desktop)}</small></p></div></div><p>{copy.deviceHelp}</p></section>
       <p className="ops-note">{copy.scopeHelp}</p><p className="ops-note">{copy.updated}: {new Date(data.generatedAt).toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" })}</p>
