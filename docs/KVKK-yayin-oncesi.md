@@ -1,5 +1,13 @@
 # KVKK: yayından önce tamamlanacaklar
 
+28 Kasım güncellemesi: Kullanıcı açıkça taslak uyarılarının kaldırılmasını ve
+metinlerin genel bilgilendirme olarak kalmasını istedi. Kamuya açık sayfalardaki
+taslak uyarısı/etiketleri kaldırıldı; `/kvkk` başlığı Kişisel veri bilgilendirmesi
+olarak değişti. Bu, aşağıdaki hukuki eksiklerin giderildiği anlamına gelmez.
+Bu belge iç kontrol içindir; kamuya açık UI'da gösterilmez. Çerez bandındaki
+Kapat yerine Özelleştir eklendi; zorunlu kategori kilitli açık, analiz tercihi
+değiştirilebilir ve ancak açık Kaydet işlemiyle uygulanır.
+
 Yerel siteye `/kvkk` ve `/cerez-politikasi` taslakları eklendi. Metinlerin kaynağı
 `lib/content.ts`. Footer, iletişim, operasyon ekranları, katılımcı girişi ve dekont
 yükleme alanı bu sayfalara bağlandı. Yeni çerez/rıza kutusu veya izleme eklenmedi.
@@ -82,11 +90,11 @@ Son 24 saat raporu yönetici panelinde `/panel/analiz` yolundadır.
 
 - Eksikleri ve somut hukuki sebepleri tamamla; taslak/planlanan ifadelerini düzelt.
 - Gerçek silme sürecini ve yurt dışı aktarım dayanağını kur/doğrula.
-- `legal.draftNotice` uyarısını ancak metinler tamamlanınca kaldır; linklerdeki
-  “(taslak)” etiketlerini ve sayfalardaki robots/noindex tercihini güncelle.
+- Metinleri resmî KVKK aydınlatması olarak sunmadan önce kimlik, aktarım ve diğer
+  eksikleri tamamla. Genel bilgilendirme başlığı ve noindex tek başına hukuki yükümlülükleri kaldırmaz.
 - Google Form'a bağlantıyı ekle; canlı ortam çerezlerini kontrol et.
-- Analiz özelliği kullanıcı talebi ve repo yönergesiyle yayımlanabilir; hukuki taslak
-  etiketleri korunduğu sürece bu yayın metinlerin tamamlandığı anlamına gelmez.
+- Özellikler kullanıcı talebi ve repo yönergesiyle yayımlanabilir; genel bilgilendirme
+  yayını metinlerin resmî aydınlatma için eksiksiz olduğu iddiasını taşımaz.
 
 ## Dayanak kaynaklar
 

@@ -12,6 +12,8 @@ export function CookiePreferences() {
   const [choice, setChoice] = useState<ConsentChoice | null>(null);
   const [ready, setReady] = useState(false);
   const [open, setOpen] = useState(false);
+  const [customizing, setCustomizing] = useState(false);
+  const [draftAnalytics, setDraftAnalytics] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const revision = useRef(0);
@@ -20,6 +22,14 @@ export function CookiePreferences() {
   const channel = useRef<BroadcastChannel | null>(null);
   const visit = useRef<{ viewId: string; device: "mobile" | "desktop" } | null>(null);
   const settingsButton = useRef<HTMLButtonElement>(null);
+  const customizeButton = useRef<HTMLButtonElement>(null);
+  const analyticsInput = useRef<HTMLInputElement>(null);
+  const wasCustomizing = useRef(false);
+  useEffect(() => {
+    if (customizing) analyticsInput.current?.focus();
+    else if (wasCustomizing.current) customizeButton.current?.focus();
+    wasCustomizing.current = customizing;
+  }, [customizing]);
   const synchronize = useCallback(async () => {
     if (saving.current) return;
     const current = ++revision.current;setReady(false);
@@ -91,7 +101,7 @@ export function CookiePreferences() {
       const response = await fetch("/api/privacy/consent", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ choice: next }) });
       if (!response.ok) throw new Error();
       if (current !== revision.current) return;
-      deniedLocally.current = next === "denied";setChoice(next);setReady(true);setOpen(false);
+      deniedLocally.current = next === "denied";setChoice(next);setReady(true);setOpen(false);setCustomizing(false);
       channel.current?.postMessage({ changed: true });settingsButton.current?.focus();
     } catch { if (current === revision.current) { setError(analytics.consent.saveError);setOpen(true);setReady(true); } }
     finally { saving.current = false;setBusy(false); }
@@ -99,17 +109,21 @@ export function CookiePreferences() {
 
   const visible = ready && (choice === null || open);
   return <>
-    <button ref={settingsButton} type="button" className="cookie-settings" aria-expanded={visible} aria-controls="cookie-preferences" onClick={() => setOpen(value => !value)}>{analytics.consent.settings}</button>
+    <button ref={settingsButton} type="button" className="cookie-settings" aria-expanded={visible} aria-controls="cookie-preferences" onClick={() => { setCustomizing(false);setOpen(value => !value); }}>{analytics.consent.settings}</button>
     {visible && <section id="cookie-preferences" aria-labelledby="cookie-heading" className="cookie-banner">
-      <div><p className="cookie-kicker">{analytics.consent.eyebrow}</p><h2 id="cookie-heading">{analytics.consent.title}</h2>
-        <p>{analytics.consent.description}</p><p className="cookie-detail">{analytics.consent.necessary}</p>
+      <div><p className="cookie-kicker">{analytics.consent.eyebrow}</p><h2 id="cookie-heading">{customizing ? analytics.consent.customTitle : analytics.consent.title}</h2>
+        <p>{customizing ? analytics.consent.customDescription : analytics.consent.description}</p>
+        {customizing ? <fieldset className="cookie-categories" disabled={busy}><legend className="sr-only">{analytics.consent.categories}</legend>
+          <label className="cookie-category" htmlFor="cookie-required"><input id="cookie-required" type="checkbox" checked disabled /><span><strong>{analytics.consent.requiredLabel}</strong><small>{analytics.consent.requiredHelp}</small><em>{analytics.consent.alwaysActive}</em></span></label>
+          <label className="cookie-category" htmlFor="cookie-analytics"><input ref={analyticsInput} id="cookie-analytics" type="checkbox" role="switch" aria-checked={draftAnalytics} checked={draftAnalytics} onChange={event => setDraftAnalytics(event.target.checked)} /><span><strong>{analytics.consent.analyticsLabel}</strong><small>{analytics.consent.analyticsHelp}</small></span></label>
+        </fieldset> : <p className="cookie-detail">{analytics.consent.necessary}</p>}
         <Link href={operations.privacy.cookiesHref}>{analytics.consent.details}</Link>
         {choice && <p className="cookie-detail">{choice === "accepted" ? analytics.consent.accepted : analytics.consent.denied}</p>}
         {error && <p role="alert" className="cookie-error">{error}</p>}
       </div>
-      <div className="cookie-actions"><button type="button" disabled={busy} onClick={() => void save("accepted")}>{busy ? analytics.consent.saving : analytics.consent.accept}</button>
+      <div className="cookie-actions">{customizing ? <><button type="button" disabled={busy} onClick={() => void save(draftAnalytics ? "accepted" : "denied")}>{busy ? analytics.consent.saving : analytics.consent.save}</button><button type="button" disabled={busy} onClick={() => setCustomizing(false)}>{analytics.consent.back}</button></> : <><button type="button" disabled={busy} onClick={() => void save("accepted")}>{busy ? analytics.consent.saving : analytics.consent.accept}</button>
         <button type="button" disabled={busy} onClick={() => void save("denied")}>{busy ? analytics.consent.saving : analytics.consent.reject}</button>
-        {choice && <button type="button" disabled={busy} onClick={() => { setOpen(false);settingsButton.current?.focus(); }}>{analytics.consent.close}</button>}
+        <button ref={customizeButton} type="button" disabled={busy} onClick={() => { setDraftAnalytics(choice === "accepted");setCustomizing(true); }}>{analytics.consent.customize}</button></>}
       </div>
     </section>}
   </>;

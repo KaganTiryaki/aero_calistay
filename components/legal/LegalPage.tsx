@@ -18,10 +18,6 @@ export function LegalPage({ document }: { document: LegalDocument }) {
           <p className="mt-6 max-w-2xl text-lg leading-8 text-muted">{document.intro}</p>
           <p className="mt-5 font-mono text-xs text-muted">{legal.dateLabel}</p>
         </header>
-        <aside aria-labelledby="draft-title" className="mb-12 rounded-2xl border border-brand-turq/40 bg-brand-turq/5 p-6">
-          <h2 id="draft-title" className="font-semibold text-brand-turq">{legal.draftTitle}</h2>
-          <p className="mt-2 max-w-3xl text-sm leading-7 text-muted">{legal.draftNotice}</p>
-        </aside>
         <div className="grid items-start gap-12 md:grid-cols-[210px_minmax(0,1fr)]">
           <nav aria-label={legal.contentsLabel} className="space-y-4 text-sm md:sticky md:top-8">
             <p className="font-mono text-xs uppercase tracking-widest text-muted">{legal.contentsLabel}</p>

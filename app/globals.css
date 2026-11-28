@@ -13,6 +13,14 @@
 .cookie-actions button:disabled{opacity:.6;cursor:wait}
 .cookie-settings:focus-visible,.cookie-banner :is(a,button):focus-visible{outline:2px solid #71e5d8;outline-offset:4px}
 .cookie-banner .cookie-error{color:#ffc8bd}
+.cookie-categories{display:grid;gap:12px;margin:16px 0;border:0;padding:0;min-width:0}
+.cookie-category{display:flex;align-items:flex-start;gap:12px;border:1px solid #315451;border-radius:12px;padding:14px;cursor:pointer}
+.cookie-category input{flex-shrink:0;width:20px;height:20px;margin:3px 0 0;accent-color:#65d8cb}
+.cookie-category strong{display:block;font-size:14px;font-weight:600;color:#dcf9f4}
+.cookie-category small{display:block;margin-top:4px;font-size:12px;line-height:1.6;color:#bbd5d4}
+.cookie-category em{display:block;margin-top:6px;font-size:11px;font-style:normal;color:#71e5d8}
+.cookie-category:has(input:disabled){cursor:default}
+@media(max-width:640px){.cookie-actions>button:last-child:nth-child(3){grid-column:1/-1}}
 @media(max-width:640px){.cookie-banner{left:12px;right:12px;bottom:68px;padding:20px;grid-template-columns:minmax(0,1fr);gap:14px;border-radius:16px}.cookie-banner h2{font-size:23px}.cookie-actions{display:grid;grid-template-columns:1fr 1fr}.cookie-actions button{padding:10px 8px}.cookie-settings{left:12px;bottom:12px}}
 
 @theme {
