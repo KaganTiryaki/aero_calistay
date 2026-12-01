@@ -15,4 +15,13 @@ assert.equal(after.interactions['faq:1'],(before.interactions['faq:1']??0)+1);as
 const denied=await post('/api/privacy/consent',{choice:'denied'});const deniedCookie=denied.headers.get('set-cookie').split(';')[0];
 assert.equal((await post('/api/analytics',{...payload,viewId:crypto.randomUUID()},deniedCookie)).status,403);
 assert.equal((await summary()).views,after.views);
+const session=await fetch('http://127.0.0.1:3051/session',{redirect:'manual'});
+const adminCookie=session.headers.get('set-cookie').split(';')[0];
+const reportResponse=await fetch(base+'/api/panel/analytics?days=14&device=mobile',{headers:{cookie:adminCookie}});
+assert.equal(reportResponse.status,200);const detailed=await reportResponse.json();
+assert.equal(detailed.periodDays,14);assert.equal(detailed.device,'mobile');assert.equal(detailed.desktop,0);
+assert.equal(detailed.timeline.length,14);assert.equal(detailed.hourly.length,24);assert.ok(detailed.previous);
+assert.equal(detailed.timeline.reduce((n,d)=>n+d.views,0),detailed.views);
+assert.equal((await fetch(base+'/api/panel/analytics?days=14')).status,403);
 console.log('PASS: real HTTP -> v2 consent -> Next API -> Supabase SDK -> PostgreSQL daily report; visits, clicks, sections, devices, interactions, scroll and engagement verified.');
+console.log('PASS: authenticated detailed report, mobile filter, prior period, 14 calendar days, 24 hours and anonymous access denial.');

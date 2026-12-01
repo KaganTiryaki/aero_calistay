@@ -22,6 +22,15 @@ test('new analytics accepts only fixed interaction/scroll/engagement targets',as
 test('report periods are bounded and admin-only',async()=>{
  const calls=[];const r=loadPanelRoute('analytics',{staff,db:{rpc:async(n,args)=>{calls.push({n,args});return {data:{views:0},error:null};}}});
  const request=days=>new NextRequest(`https://test.example.com/api/panel/analytics?days=${days}`);
- assert.equal((await r.GET(request(30))).status,200);assert.equal(calls[0].n,'site_analytics_report');assert.equal(calls[0].args.p_days,30);
+ assert.equal((await r.GET(request(30))).status,200);assert.equal(calls[0].n,'site_analytics_detailed_report');assert.equal(calls[0].args.p_days,30);assert.equal(calls[0].args.p_device,'all');
  assert.equal((await r.GET(request(365))).status,400);assert.equal(calls.length,1);
+});
+
+test('report validates device filters and allows a two-week period',async()=>{
+ const calls=[];const r=loadPanelRoute('analytics',{staff,db:{rpc:async(n,args)=>{calls.push(args);return {data:{views:0},error:null};}}});
+ const req=(query)=>new NextRequest(`https://test.example.com/api/panel/analytics?${query}`);
+ assert.equal((await r.GET(req('days=14&device=mobile'))).status,200);assert.equal(calls[0].p_device,'mobile');
+ for(const query of ['device=iphone','days=0','days=NaN'])assert.equal((await r.GET(req(query))).status,400);
+ assert.equal(calls.length,1);
+ const denied=loadPanelRoute('analytics',{db:{rpc:()=>{throw Error('must not query');}}});assert.equal((await denied.GET(req('days=7'))).status,403);
 });
