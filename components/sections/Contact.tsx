@@ -81,6 +81,7 @@ export function Contact() {
                 {site.socials.instagram ? (
                   <a
                     href={site.socials.instagram}
+                    data-analytics-action="instagram"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-3 rounded-full border border-hairline/70 bg-void/40 px-5 py-2.5 transition-colors duration-300 hover:border-brand-turq/50"
@@ -97,6 +98,7 @@ export function Contact() {
                 {site.socials.tiktok && (
                   <a
                     href={site.socials.tiktok}
+                    data-analytics-action="tiktok"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-3 rounded-full border border-hairline/70 bg-void/40 px-5 py-2.5 transition-colors duration-300 hover:border-brand-turq/50"
@@ -108,6 +110,7 @@ export function Contact() {
                 {site.socials.email && (
                   <a
                     href={`mailto:${site.socials.email}`}
+                    data-analytics-action="email"
                     className="inline-flex items-center gap-3 rounded-full border border-hairline/70 bg-void/40 px-5 py-2.5 transition-colors duration-300 hover:border-brand-turq/50"
                   >
                     <Mail className="h-5 w-5 text-brand-turq" strokeWidth={1.5} />

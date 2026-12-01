@@ -1,5 +1,12 @@
 # KVKK: yayından önce tamamlanacaklar
 
+1 Aralık güncellemesi: davranış analizi v2 kapsamına sabit etkileşim kodları,
+kaydırma seviyeleri ve aktif okuma eşikleri eklendi. v1 kabulü yeni kapsama otomatik
+taşınmaz; v1 ret korunur. Ham olaylar 24 saat, ziyaretçi kodu içermeyen günlük toplamlar
+30 gün tutulur. 202612010001 migration'ı canlı SQL Editor'de uygulandı; service_role
+erişimi ve mevcut temizlik takvimi korundu. Bunlar başvuru/dekont kayıtlarının
+imhası veya önceki kimlik/aktarım eksiklerinin tamamlanması anlamına gelmez.
+
 28 Kasım güncellemesi: Kullanıcı açıkça taslak uyarılarının kaldırılmasını ve
 metinlerin genel bilgilendirme olarak kalmasını istedi. Kamuya açık sayfalardaki
 taslak uyarısı/etiketleri kaldırıldı; `/kvkk` başlığı Kişisel veri bilgilendirmesi

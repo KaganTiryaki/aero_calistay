@@ -324,18 +324,19 @@ export const contact = {
 export const analytics = {
   consent: {
     eyebrow: "Tercih senin", title: "Sitemizi birlikte iyileştirelim",
-    description: "İzin verirsen ana sayfa ziyaretlerini, başvuru bağlantısına tıklamaları, görüntülenen bölümleri ve mobil/masaüstü dağılımını ölçeriz. Adını, iletişim bilgilerini veya form içeriklerini analize eklemeyiz. Reddetsen de siteyi kullanabilirsin.",
+    description: "İzin verirsen ana sayfada hangi bölümlerin okunduğunu, bağlantı ve düğme tıklamalarını, kaydırma seviyesini, aktif okuma süresini ve mobil/masaüstü dağılımını ölçeriz. Ad, iletişim bilgisi veya form içeriği toplamayız; ekran kaydı almayız. Reddetsen de siteyi kullanabilirsin.",
     necessary: "Oturum ve güvenlik için gerekli çerezler çalışmaya devam eder. Tercihini 180 gün hatırlarız; dilediğin zaman değiştirebilirsin.",
     accept: "Analizi kabul et", reject: "Reddet", settings: "Çerez tercihleri", details: "Çerezler ve ölçüm hakkında", customize: "Özelleştir",
     customTitle: "Çerez tercihlerini özelleştir", customDescription: "Zorunlu çerezler sitenin çalışması için gereklidir. Analizi açıp kapatabilir, ardından tercihini kaydedebilirsin.",
     categories: "Çerez kategorileri", requiredLabel: "Zorunlu çerezler", requiredHelp: "Oturum, güvenlik ve tercihini hatırlamak için kullanılır.", alwaysActive: "Her zaman etkin",
-    analyticsLabel: "Analiz", analyticsHelp: "Ana sayfa ziyaretlerini, başvuru tıklamalarını, görüntülenen bölümleri ve mobil/masaüstü dağılımını ölçer.", save: "Tercihlerimi kaydet", back: "Geri",
+    analyticsLabel: "Analiz", analyticsHelp: "Ana sayfada bölüm görüntülemelerini, sabit bağlantı/düğme tıklamalarını, kaydırma seviyesini ve aktif okuma süresini ölçer. Ham olaylar 24 saat, kişiyle ilişkilendirilmeyen günlük toplamlar 30 gün tutulur.", save: "Tercihlerimi kaydet", back: "Geri",
+    statusOn: "Analiz açık", statusOff: "Analiz kapalı", statusChoose: "Tercihini seç",
     accepted: "Mevcut tercih: analiz açık.", denied: "Mevcut tercih: analiz kapalı.", saving: "Kaydediliyor…",
     loadError: "Tercihin okunamadı. Analiz kapalı; aşağıdan yeniden seçim yapabilirsin.",
     saveError: "Tercihin kaydedilemedi. Reddettiysen bu sayfada analiz durduruldu; tercihini kalıcı kaydetmek için tekrar dene.",
   },
   report: {
-    title: "Site analizi", description: "Ana sayfanın son 24 saati · yalnızca analizi kabul eden ziyaretler",
+    title: "Site analizi", description: "Ziyaretçiler neyi okuyor, neye tıklıyor? Yalnızca analiz izni veren ana sayfa ziyaretleri.",
     toolDescription: "Ziyaretleri, başvuru tıklamalarını, bölüm görüntülemelerini ve cihaz dağılımını inceleyin.",
     visits: "Sayfa açılışları", clicks: "Başvuruya tıklanan ziyaretler", sections: "Görüntülenen bölümler", devices: "Mobil / masaüstü",
     mobile: "Mobil", desktop: "Masaüstü", section: "Bölüm", viewed: "Görüntülenme", ratio: "Ziyaretlere oranı",
@@ -344,8 +345,15 @@ export const analytics = {
     sectionHelp: "Bölüm, ekranın orta alanında en az 1 saniye göründüğünde o ziyaret için bir kez sayılır.",
     deviceHelp: "İlk ölçümde ekran genişliği 768 pikselden küçükse mobil sayılır. Cihaz parmak izi oluşturulmaz.",
     scopeHelp: "Kabul etmeyen ziyaretçiler ölçülmez. Katılımcı, ödeme, personel ve yönetim ekranları analize dâhil değildir. Çerez tercihlerini reddetmek site erişimini engellemez.",
-    loading: "Ölçümler yükleniyor…", refresh: "Yenile", unavailable: "Analiz verileri alınamadı. Veritabanı kurulumu ve bağlantısını kontrol edip yeniden deneyin.",
-    forbidden: "Bu rapor için yönetici girişi gerekiyor.", empty: "Son 24 saatte kaydedilmiş, izinli ana sayfa ziyareti yok.", updated: "Son güncelleme",
+    loading: "Ölçümler yükleniyor…", refresh: "Yenile", unavailable: "Analiz verileri alınamadı. Bağlantıyı kontrol edip yeniden deneyin.",
+    forbidden: "Bu rapor için yönetici girişi gerekiyor.", empty: "Seçilen dönemde kayıtlı izinli ziyaret yok. Çerez tercihlerinden analiz açıldığında yeni ziyaretler bu rapora yansır.", updated: "Son güncelleme",
+    period: "Rapor dönemi", today: "Bugün", week: "7 gün", month: "30 gün", trend: "Ziyaretlerin zaman içindeki değişimi", trendHelp: "Her çubuk bir günün sayfa açılışlarını gösterir. Takvim İstanbul saatine göredir; geçmişte kaydedilmemiş ziyaretler geriye dönük oluşturulmaz.",
+    interactions: "Neye tıklanıyor?", interaction: "Etkileşim", noInteractions: "Bu dönemde henüz bağlantı veya düğme tıklaması kaydedilmedi.",
+    scroll: "Ne kadar aşağı iniliyor?", scrollHelp: "Kaydırma seviyesine ulaşan ziyaretlerdir. Aynı ziyarette her eşik bir kez sayılır.", scroll75: "Sayfanın %75'ine ulaşanlar",
+    engaged: "Aktif okuma", engaged30: "En az 30 saniye okuyanlar", engagedHelp: "Sekme görünürken ve son 60 saniyede etkileşim varken geçen süre ölçülür. Gizli sekme ve uzun hareketsizlik sayılmaz.",
+    seconds: "saniye", privacyHelp: "Ham olaylar 24 saatte temizlenir. Ziyaretçi kodu içermeyen günlük toplamlar 30 gün tutulur. Bu sayılar tekil insan sayısı değildir.",
+    faqPrefix: "SSS", disciplinePrefix: "Disiplin", navigationPrefix: "Menü", galleryLabels: ["Takım fotoğrafı", "Robot fotoğrafı", "Kupa fotoğrafı"],
+    actionLabels: { instagram: "Instagram", tiktok: "TikTok", email: "E-posta bağlantısı", participant_login: "Katılımcı giriş bağlantısı" },
     sectionLabels: { anasayfa: "Ana sayfa", vizyon: "Vizyon ve misyon", ekipler: "Ekiplerimiz", ekibimiz: "Ekibimiz", surec: "Başvuru süreci", sss: "Sık sorulan sorular", iletisim: "İletişim", "aero-frc": "AERO hakkında" },
   },
 } as const;
@@ -354,7 +362,7 @@ export const legal = {
   eyebrow: "Kişisel veriler",
   backLabel: "Ana sayfaya dön",
   contentsLabel: "Bu sayfada",
-  dateLabel: "Son güncelleme: 28 Kasım 2026",
+  dateLabel: "Son güncelleme: 1 Aralık 2026",
   kvkk: {
     title: "Kişisel veri bilgilendirmesi",
     description: "AERO başvuru ve katılımcı işlemlerinde kişisel verilerin kullanımı hakkında genel bilgilendirme.",
@@ -364,7 +372,7 @@ export const legal = {
         "Başvuru formunda paylaştığınız ad, soyad, e-posta adresi ve telefon numarası gibi kimlik ve iletişim bilgileri ile başvuru değerlendirmesi için verdiğiniz yanıtlar işlenir. Başvuru sürecinde başvuru durumu ve komite bilgisi; katılımcı hesabında kullanıcı kimliği, kimlik doğrulama ve oturum bilgileri kullanılır. Yalnızca başvuru ve katılım süreçleri için gerekli bilgileri paylaşınız.",
         "Ödeme kontrolünde yüklediğiniz dekont ve dekont üzerindeki ödeyen kişi, banka/hesap, işlem tarihi, tutar ve referans bilgileri ile ödeme inceleme sonucu işlenebilir. Etkinlik ve yemek geçişlerinde katılımcı kodu/QR kodu, geçiş zamanı ve ilgili oturum bilgisi kullanılır.",
         "Hizmet güvenliği için IP bilgileri veya bunlardan üretilen güvenlik özetleri, cihaz/tarayıcı bilgileri ve giriş denemesi kayıtları işlenir. Yetkili personelin yönetim panelindeki işlemleri ayrıca işlem zamanı, oturum ve işlem sonucu ile kayıt altına alınır.",
-        "Yalnızca analizi kabul ederseniz ana sayfa açılışı, başvuru bağlantısına tıklama, görüntülenen bölüm ve mobil/masaüstü kategorisi ölçülür. Her sayfa açılışı için yalnızca o açılışta kullanılan rastgele bir ölçüm kodu üretilir. Analitik kayıtlara ad, e-posta, telefon, hesap kimliği, IP adresi, form içeriği veya dekont eklenmez; bu kayıtlar katılımcı hesabınızla eşleştirilmez.",
+        "Yalnızca analizi kabul ederseniz ana sayfa açılışı, görüntülenen bölüm, başvuru ve belirli bağlantı/düğme tıklamaları, kaydırma seviyesi, görünür sekmedeki aktif okuma süresi eşikleri ve mobil/masaüstü kategorisi ölçülür. Her açılış için bellekte rastgele bir ölçüm kodu üretilir. Ad, e-posta, telefon, hesap kimliği, IP adresi, form içeriği veya dekont analitiğe eklenmez; kayıtlar katılımcı hesabınızla eşleştirilmez. Ekran veya oturum videosu kaydedilmez.",
       ] },
       { id: "amaclar", title: "02 / Veriler hangi amaçlarla kullanılıyor?", paragraphs: [
         "Başvuruları değerlendirmek ve sonuçlarını bildirmek, komite yerleştirmesini yürütmek, katılımcı hesabına güvenli erişim sağlamak, davet ve hesap kurtarma e-postalarını göndermek için kullanılır.",
@@ -387,7 +395,7 @@ export const legal = {
         "Organizasyonun başvuru, dekont ve katılım kayıtları için belirlediği hedef saklama süresi, etkinliğin sona ermesinden itibaren 1 gündür. Bu sürenin sonunda saklama sebebi kalmayan kayıtların silinmesi veya anonimleştirilmesi planlanır. Bu bilgilendirme, otomatik silme işlemi yapıldığı anlamına gelmez.",
         "Saklama ve silme kapsamı; form yanıtları, bağlı tablolar, yönetim sistemi kayıtları, katılımcı hesapları, dekontlar, e-posta içerikleri ve dışa aktarılan kopyaları kapsar. Hizmet sağlayıcıların yedek ve teknik kayıt süreleri farklı olabilir; bütün yedeklerin 1 günde silindiği taahhüt edilmez.",
         "Saklamayı gerektiren somut bir kanuni yükümlülük veya uyuşmazlık bulunursa yalnızca gerekli kayıtlar, ilgili hukuki sebep ve süreyle sınırlı tutulmalıdır. Güvenlik çerezlerinin teknik ömürleri çerez bilgilendirmesinde ayrıca açıklanır.",
-        "İsteğe bağlı analitik olaylar 24 saatlik raporlama penceresi için tutulur. Eski kayıtlar yeni kayıt alımında ve kurulu periyodik temizlik çalıştığında kaldırılır. Beş dakikalık temizlik takvimiyle fiziksel silme 24 saatin ardından en çok yaklaşık 5 dakika içinde gerçekleşir. Analitik için mevcut Supabase altyapısı kullanılır; ayrıca bir reklam veya analiz sağlayıcısına gönderim yapılmaz.",
+        "İsteğe bağlı analizin ham olayları 24 saat tutulur ve beş dakikalık periyodik temizlikle kaldırılır. Ziyaretçi kodu içermeyen, yalnızca gün, olay kategorisi, mobil/masaüstü ve toplam adet alanlarından oluşan günlük istatistikler 30 gün tutulur. Analitik için mevcut Supabase altyapısı kullanılır; ayrıca bir reklam veya analiz sağlayıcısına gönderim yapılmaz.",
       ] },
       { id: "haklar", title: "06 / Haklarınız ve başvuru", paragraphs: [
         "KVKK m.11 kapsamında verilerinizin işlenip işlenmediğini öğrenme; işlenmişse bilgi isteme; işleme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme; yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme; eksik veya yanlış verilerin düzeltilmesini isteme haklarınız vardır.",
@@ -402,7 +410,7 @@ export const legal = {
     intro: "Çerezler tarayıcınızda saklanan küçük kayıtlardır. Bu metin, mevcut uygulamanın oturum ve güvenlik için kullandığı çerezleri ve benzer tarayıcı depolamasını açıklar.",
     sections: [
       { id: "kullanim", title: "01 / Kullanım amacı", paragraphs: [
-        "Giriş yaptığınızda oturumunuzu sürdürebilmek, hesap aktivasyonunu güvenli biçimde tamamlamak ve yönetim paneline yönelik kötüye kullanımı önlemek için gerekli çerezler kullanılır. Ayrıca yalnızca kabul ederseniz ana sayfa açılışları, başvuru bağlantısı tıklamaları, görüntülenen bölümler ve mobil/masaüstü dağılımı birinci taraf analiz sistemiyle ölçülür. Reklam takibi ve oturum videosu kaydı yapılmaz.",
+        "Giriş yaptığınızda oturumunuzu sürdürebilmek, hesap aktivasyonunu güvenli biçimde tamamlamak ve yönetim paneline yönelik kötüye kullanımı önlemek için gerekli çerezler kullanılır. Yalnızca kabul ederseniz ana sayfa açılışları, belirli bağlantı ve düğme tıklamaları, görüntülenen bölümler, kaydırma seviyesi, aktif okuma süresi eşikleri ve mobil/masaüstü dağılımı birinci taraf analiz sistemiyle ölçülür. Reklam takibi ve oturum videosu kaydı yapılmaz.",
         "Kesinlikle gerekli çerezler için uygun hukuki şartlar altında ayrıca açık rıza aranmaz; bu durum bilgilendirme yükümlülüğünü kaldırmaz. Gelecekte açık rıza gerektiren çerezler eklenirse bu çerezler tercih verilmeden çalıştırılmamalı; kabul, ret ve tercihi değiştirme seçenekleri sağlanmalıdır.",
       ] },
       { id: "envanter", title: "02 / Mevcut çerezler ve süreleri", paragraphs: [
@@ -410,7 +418,7 @@ export const legal = {
         "aero_activation_proof: doğrulanmış aktivasyonun şifre belirleme adımını güvenle tamamlamak için kullanılır. /api/participant/activate yolu ile sınırlıdır; en fazla 10 dakika tutulur ve işlem tamamlandığında temizlenir. HttpOnly ve SameSite=Strict ayarlıdır; üretimde Secure kullanır.",
         "aero_device_id: ortak yönetici girişinde cihazı ayırt etmek, giriş denemelerini sınırlamak ve güvenlik kaydıyla ilişkilendirmek için kullanılır. Kodda tanımlı teknik ömrü 180 gündür. HttpOnly ve SameSite=Lax ayarlıdır; HTTPS bağlantısında Secure kullanır. Bu süre, başvuru/dekont/katılım kayıtları için planlanan 1 günlük saklama süresinden farklıdır.",
         "aero_cookie_preferences: analiz için kabul veya ret tercihinizi, bilgilendirme sürümünü ve seçim zamanını hatırlar. Site alan adında 180 gün tutulur; HttpOnly ve SameSite=Lax ayarlıdır, HTTPS bağlantısında Secure kullanır. Tercihinizi hatırlamak için kullanılan bu çerez, reddettiğinizde de saklanır; tek başına ziyaret takibi yapmaz.",
-        "İsteğe bağlı analizde kalıcı ziyaretçi çerezi oluşturulmaz. Her sayfa açılışında yalnızca bellekte rastgele bir kod tutulur; ad, iletişim bilgileri ve hesabınızla eşleştirilmez. Olaylar kendi sitemizin sunucusuna, ardından mevcut Supabase altyapısına kaydedilir. Yalnızca son 24 saat raporlanır; kurulu temizlik takvimi eski olayları en fazla yaklaşık 5 dakika gecikmeyle siler. Bu analiz, KVKK m.5/1 kapsamında açık rızanıza bağlıdır.",
+        "İsteğe bağlı analizde kalıcı ziyaretçi çerezi oluşturulmaz. Her açılışta yalnızca bellekte rastgele bir kod tutulur; hesabınızla eşleştirilmez. Olaylar kendi sitemizin sunucusuna, ardından mevcut Supabase altyapısına kaydedilir. Ham olaylar 24 saat, ziyaretçi kodu içermeyen günlük toplamlar 30 gün tutulur; periyodik temizlik eski kayıtları kaldırır. Yeni ölçüm kapsamı v2 tercihine bağlıdır: önceki kabul otomatik olarak yeni kapsamı açmaz; önceki ret korunur. Analiz KVKK m.5/1 kapsamında açık rızanıza dayanır.",
       ] },
       { id: "diger-depolama", title: "03 / Diğer tarayıcı depolaması", paragraphs: [
         "Yönetim ve görevli ekranlarında sessionStorage; başvuru onay seçimlerini, gönderim/ödeme işlemlerinin tekrar güvenliğini ve yarım kalan QR geçiş işlemlerini sekme oturumu boyunca tutmak için kullanılır. Bu kayıtlar çerez değildir; ilgili işlem tamamlandığında veya uygulama temizlediğinde kaldırılır. Sekme oturumu sona erdiğinde normalde temizlenir; tarayıcının oturum geri yükleme davranışı etkili olabilir.",
@@ -446,6 +454,7 @@ export const operations = {
     { href: "/panel/odemeler", label: "Dekontlar" },
     { href: "/panel/gonderimler", label: "E-postalar" },
     { href: "/panel/onaylananlar", label: "Kesin kabul" },
+    { href: "/panel/analiz", label: "Site analizi" },
     { href: "/panel/diger-islemler", label: "Diğer işlemler" },
   ],
   login: { title: "Yönetici girişi", description: "Yetkili yöneticiler için ortak şifreyle erişim.", password: "Şifre", submit: "Giriş yap" },

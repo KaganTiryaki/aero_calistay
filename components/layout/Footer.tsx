@@ -1,5 +1,6 @@
 import { Instagram } from "lucide-react";
 import Link from "next/link";
+import { CookieSettingsButton } from "@/components/analytics/CookieSettingsButton";
 import { TikTokIcon } from "@/components/ui/TikTokIcon";
 import { AeroMark } from "@/components/ui/AeroMark";
 import { SectionAtmosphere } from "@/components/ui/SectionAtmosphere";
@@ -28,6 +29,7 @@ export function Footer() {
             {site.socials.instagram ? (
               <a
                 href={site.socials.instagram}
+                data-analytics-action="instagram"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Instagram ${site.socials.instagramHandle}`}
@@ -47,6 +49,7 @@ export function Footer() {
             {site.socials.tiktok && (
               <a
                 href={site.socials.tiktok}
+                data-analytics-action="tiktok"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`TikTok ${site.socials.tiktokHandle}`}
@@ -62,6 +65,7 @@ export function Footer() {
         </div>
 
         <nav aria-label={operations.privacy.navLabel} className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted">
+          <CookieSettingsButton />
           <Link href={operations.privacy.kvkkHref} className="underline underline-offset-4 hover:text-brand-turq">{operations.privacy.kvkkLabel}</Link>
           <Link href={operations.privacy.cookiesHref} className="underline underline-offset-4 hover:text-brand-turq">{operations.privacy.cookiesLabel}</Link>
         </nav>

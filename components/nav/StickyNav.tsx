@@ -85,6 +85,7 @@ export function StickyNav() {
       <nav className="relative z-[120] mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
         <a
           href="#anasayfa"
+          data-analytics-action="nav:anasayfa"
           onClick={(e) => go(e, "#anasayfa")}
           className="flex items-center gap-2.5 font-mono text-[12px] font-medium uppercase tracking-[0.28em] text-ink/90 transition-colors hover:text-brand-turq"
         >
@@ -97,6 +98,7 @@ export function StickyNav() {
             <a
               key={l.href}
               href={l.href}
+              data-analytics-action={`nav:${l.href.slice(1)}`}
               onClick={(e) => go(e, l.href)}
               className="text-sm text-muted transition-colors duration-200 hover:text-ink"
             >
@@ -106,7 +108,7 @@ export function StickyNav() {
         </div>
 
         <div className="flex items-center gap-3">
-          <a href="/katilimci/giris" className="hidden rounded-lg border border-brand-turq/50 px-4 py-2 text-sm text-ink lg:block">Katılımcı girişi</a>
+          <a href="/katilimci/giris" data-analytics-action="participant_login" className="hidden rounded-lg border border-brand-turq/50 px-4 py-2 text-sm text-ink lg:block">Katılımcı girişi</a>
           <div className="hidden xl:block">
             <MagneticButton strength={0.2} radius={120}>
               <Cta label={nav.cta.label} size="sm" />
@@ -174,6 +176,7 @@ export function StickyNav() {
                   <m.a
                     key={l.href}
                     href={l.href}
+                    data-analytics-action={l.href.startsWith("#") ? `nav:${l.href.slice(1)}` : "participant_login"}
                     target={l.external ? "_blank" : undefined}
                     rel={l.external ? "noopener noreferrer" : undefined}
                     onClick={(e) => (l.external ? setOpen(false) : go(e, l.href))}

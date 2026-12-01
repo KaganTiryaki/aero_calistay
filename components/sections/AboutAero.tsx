@@ -19,15 +19,17 @@ function Tile({
   sizes,
   imgClass,
   onOpen,
+  action,
 }: {
   photo: { src: string; alt: string };
   aspect: string;
   sizes: string;
   imgClass?: string;
   onOpen: () => void;
+  action: string;
 }) {
   return (
-    <button type="button" onClick={onOpen} className={`group ${FRAME} ${aspect}`}>
+    <button type="button" data-analytics-action={action} onClick={onOpen} className={`group ${FRAME} ${aspect}`}>
       <Image
         src={photo.src}
         alt={photo.alt}
@@ -79,6 +81,7 @@ export function AboutAero() {
           <Reveal className="col-span-2">
             <Tile
               photo={banner}
+              action="gallery:0"
               aspect="aspect-[3/2]"
               sizes="(max-width: 768px) 100vw, 560px"
               onOpen={() => setLb(0)}
@@ -88,6 +91,7 @@ export function AboutAero() {
           <Reveal delay={0.08}>
             <Tile
               photo={robot}
+              action="gallery:1"
               aspect="aspect-[3/4]"
               sizes="(max-width: 768px) 50vw, 280px"
               imgClass="object-[50%_58%]"
@@ -98,6 +102,7 @@ export function AboutAero() {
           <Reveal delay={0.16}>
             <Tile
               photo={trophy}
+              action="gallery:2"
               aspect="aspect-[3/4]"
               sizes="(max-width: 768px) 50vw, 280px"
               onOpen={() => setLb(2)}

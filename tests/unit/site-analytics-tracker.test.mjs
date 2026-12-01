@@ -21,3 +21,14 @@ test('private routes and hidden sections never emit analytics',()=>{
  const env=environment();const stop=startLandingAnalytics(p=>events.push(p),{document:env.doc,window:env.win,sectionIds:['vizyon'],viewId:crypto.randomUUID(),device:'mobile'});
  env.intersect(env.elements[0],true);env.doc.visibilityState='hidden';env.handlers.get('visibilitychange')();env.tick();assert.equal(events.length,1);stop();
 });
+test('behavior tracking uses bounded codes, milestones and visible active time only',()=>{
+ const env=environment();let now=0,interval;const events=[];
+ env.doc.documentElement={scrollHeight:2000};env.win.innerHeight=1000;env.win.scrollY=500;env.win.setInterval=fn=>{interval=fn;return 1;};env.win.clearInterval=()=>{};
+ const stop=startLandingAnalytics(p=>events.push(...p.events),{document:env.doc,window:env.win,sectionIds:[],viewId:crypto.randomUUID(),device:'mobile',actions:['instagram','faq:1'],clock:()=>now});
+ assert.ok(events.some(e=>e.type==='scroll_depth'&&e.target==='50'));
+ const click=action=>({target:{closest:s=>s==='a[data-analytics-apply]'?null:{getAttribute:key=>key==='data-analytics-action'?action:'false'}}});
+ env.handlers.get('click')(click('instagram'));env.handlers.get('click')(click('private@example.com'));assert.equal(events.filter(e=>e.type==='interaction').length,1);
+ for(let i=0;i<15;i++){now+=1000;interval();}assert.ok(events.some(e=>e.type==='engagement'&&e.target==='15'));
+ env.doc.visibilityState='hidden';for(let i=0;i<40;i++){now+=1000;interval();}assert.ok(!events.some(e=>e.type==='engagement'&&e.target==='30'));
+ stop();assert.equal(env.handlers.size,0);
+});

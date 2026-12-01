@@ -5,7 +5,7 @@ import { loadServerRoute } from '../helpers/server-route.mjs';
 import { loadPanelRoute, staff } from '../helpers/panel-route.mjs';
 const id='11111111-1111-4111-8111-111111111111';
 const payload={viewId:id,device:'mobile',events:[{type:'page_view',target:''}]};
-function request(body=payload, consent='v1.accepted.'+Date.now(), origin='https://test.example.com'){
+function request(body=payload, consent='v2.accepted.'+Date.now(), origin='https://test.example.com'){
  return new NextRequest('https://test.example.com/api/analytics',{method:'POST',headers:{origin,host:'test.example.com','content-type':'application/json',referer:'https://test.example.com/',...(consent?{cookie:`aero_cookie_preferences=${consent}`}:{})},body:JSON.stringify(body)});
 }
 test('analytics never writes without current explicit consent',async()=>{
@@ -23,13 +23,13 @@ test('analytics rejects cross origin, private screen referrers and extra persona
 });
 test('accepted analytics writes only the bounded event schema and surfaces storage failure',async()=>{
  const calls=[];let error=null;const r=loadServerRoute('analytics',{db:{rpc:async(name,args)=>{calls.push({name,args});return {error};}}});
- assert.equal((await r.POST(request())).status,200);assert.equal(calls[0].name,'record_site_analytics');assert.deepEqual(Object.keys(calls[0].args).sort(),['p_device','p_events','p_view_id']);
+ assert.equal((await r.POST(request())).status,200);assert.equal(calls[0].name,'record_site_analytics_v2');assert.deepEqual(Object.keys(calls[0].args).sort(),['p_device','p_events','p_view_id']);
  assert.equal(calls[0].args.p_view_id,id);error={message:'missing migration'};assert.equal((await r.POST(request())).status,503);
 });
 test('consent is optional, versioned, persists both choices and rejects foreign requests',async()=>{
  const r=loadServerRoute('privacy/consent');
  for(const choice of ['accepted','denied']){
-  const res=await r.POST(r.request({choice}));assert.equal(res.status,200);const cookie=res.headers.get('set-cookie');assert.match(cookie,/HttpOnly/i);assert.match(cookie,/SameSite=Lax/i);assert.match(cookie,/Max-Age=15552000/i);assert.ok(cookie.includes(`v1.${choice}.`));
+  const res=await r.POST(r.request({choice,version:'v2'}));assert.equal(res.status,200);const cookie=res.headers.get('set-cookie');assert.match(cookie,/HttpOnly/i);assert.match(cookie,/SameSite=Lax/i);assert.match(cookie,/Max-Age=15552000/i);assert.ok(cookie.includes(`v2.${choice}.`));
  }
  const foreign=r.request({choice:'accepted'});foreign.headers.set('origin','https://evil.example');assert.equal((await r.POST(foreign)).status,403);
  assert.equal((await r.POST(r.request({choice:'anything'}))).status,400);

@@ -43,6 +43,7 @@ export function Faq() {
                       <span aria-hidden className="spine absolute left-0 top-0 h-full w-[2px]" />
                     )}
                     <button
+                      data-analytics-action={`faq:${i}`}
                       onClick={() => setOpen(isOpen ? null : i)}
                       aria-expanded={isOpen}
                       aria-controls={`faq-panel-${i}`}

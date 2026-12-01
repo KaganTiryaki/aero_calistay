@@ -104,7 +104,7 @@ export function DisciplineWheel() {
 
   const active = disciplines[sel];
   const touch = mounted && !fine;
-  const choices=<div role="group" aria-label="Disiplin seçimi" className="flex flex-wrap justify-center gap-2">{disciplines.map((discipline,index)=><button key={discipline.name} type="button" aria-pressed={sel===index} onClick={()=>{directSelection.current=true;setSel(index);}} className={"min-h-11 rounded-lg border px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-turq "+(sel===index?"border-brand-turq bg-brand-turq/15 text-ink":"border-hairline text-muted")}>{discipline.name}</button>)}</div>;
+  const choices=<div role="group" aria-label="Disiplin seçimi" className="flex flex-wrap justify-center gap-2">{disciplines.map((discipline,index)=><button key={discipline.name} type="button" data-analytics-action={`discipline:${index}`} aria-pressed={sel===index} onClick={()=>{directSelection.current=true;setSel(index);}} className={"min-h-11 rounded-lg border px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-turq "+(sel===index?"border-brand-turq bg-brand-turq/15 text-ink":"border-hairline text-muted")}>{discipline.name}</button>)}</div>;
 
   const wheel = (
     <div

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { analytics, operations } from "@/lib/content";
-import { sectionIds, type ConsentChoice } from "@/lib/analytics/config";
+import { actionTargets, consentVersion, sectionIds, type ConsentChoice } from "@/lib/analytics/config";
 import { startLandingAnalytics, type AnalyticsPayload } from "@/lib/analytics/tracker";
 
 export function CookiePreferences() {
@@ -53,7 +53,9 @@ export function CookiePreferences() {
     const visibility = () => { if (document.visibilityState === "visible") void synchronize(); };
     const restored = (event: PageTransitionEvent) => { if (event.persisted) void synchronize(); };
     document.addEventListener("visibilitychange", visibility);window.addEventListener("pageshow", restored);
-    return () => { revisionState.current++;channel.current?.close();document.removeEventListener("visibilitychange", visibility);window.removeEventListener("pageshow", restored); };
+    const preferences = () => { setCustomizing(false);setOpen(true); };
+    window.addEventListener("aero:cookie-preferences", preferences);
+    return () => { revisionState.current++;channel.current?.close();document.removeEventListener("visibilitychange", visibility);window.removeEventListener("pageshow", restored);window.removeEventListener("aero:cookie-preferences", preferences); };
   }, [synchronize]);
 
   useEffect(() => {
@@ -88,7 +90,7 @@ export function CookiePreferences() {
     const stop = startLandingAnalytics(payload => {
       payload.events.forEach(event => pending.set(`${event.type}:${event.target}`, event));
       if (!timer && !sending) timer = window.setTimeout(() => void flush(), 250);
-    }, { document, window, sectionIds, ...visit.current });
+    }, { document, window, sectionIds, actions: actionTargets, ...visit.current });
     return () => { active = false;stop();if (timer) window.clearTimeout(timer);controllers.forEach(controller => controller.abort());pending.clear(); };
   }, [choice, ready, pathname]);
 
@@ -98,7 +100,7 @@ export function CookiePreferences() {
     const current = ++revision.current;setBusy(true);setError("");
     if (next === "denied") { deniedLocally.current = true;setChoice("denied"); }
     try {
-      const response = await fetch("/api/privacy/consent", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ choice: next }) });
+      const response = await fetch("/api/privacy/consent", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ choice: next, version: consentVersion }) });
       if (!response.ok) throw new Error();
       if (current !== revision.current) return;
       deniedLocally.current = next === "denied";setChoice(next);setReady(true);setOpen(false);setCustomizing(false);
@@ -109,7 +111,7 @@ export function CookiePreferences() {
 
   const visible = ready && (choice === null || open);
   return <>
-    <button ref={settingsButton} type="button" className="cookie-settings" aria-expanded={visible} aria-controls="cookie-preferences" onClick={() => { setCustomizing(false);setOpen(value => !value); }}>{analytics.consent.settings}</button>
+    <button ref={settingsButton} type="button" className="cookie-settings" data-consent={choice ?? "unset"} aria-expanded={visible} aria-controls="cookie-preferences" onClick={() => { setCustomizing(false);setOpen(value => !value); }}><span aria-hidden className="cookie-status-dot" />{analytics.consent.settings}<span className="cookie-status">{choice === "accepted" ? analytics.consent.statusOn : choice === "denied" ? analytics.consent.statusOff : analytics.consent.statusChoose}</span></button>
     {visible && <section id="cookie-preferences" aria-labelledby="cookie-heading" className="cookie-banner">
       <div><p className="cookie-kicker">{analytics.consent.eyebrow}</p><h2 id="cookie-heading">{customizing ? analytics.consent.customTitle : analytics.consent.title}</h2>
         <p>{customizing ? analytics.consent.customDescription : analytics.consent.description}</p>
